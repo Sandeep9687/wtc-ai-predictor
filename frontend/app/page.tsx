@@ -17,6 +17,17 @@ interface Standing {
   top2_prob: number;
 }
 
+interface MatchRecord {
+  played: number; wins: number; losses: number; draws: number; ties: number; win_pct: number | null;
+}
+interface MatchInsight {
+  venue: string | null;
+  archive_as_of: string | null;
+  head_to_head: MatchRecord;
+  teams: { code: string; recent: { result: "W" | "L" | "D" | "T"; date: string; opponent: string }[];
+    form: MatchRecord; ground: MatchRecord | null; ground_scope: string | null }[];
+}
+
 interface Fixture {
   match_id: string;
   series_name: string;
@@ -32,6 +43,7 @@ interface Fixture {
   prob_draw: number;
   prob_away_win: number;
   insights?: string[];
+  match_insights?: MatchInsight;
 }
 
 const TEAM_COLORS: Record<string, string> = {
@@ -45,6 +57,53 @@ const TEAM_COLORS: Record<string, string> = {
   WI: "bg-[#7B0028] text-white",
   BAN: "bg-[#006A4E] text-white",
 };
+
+const FORM_COLORS = {
+  W: "bg-emerald-100 text-emerald-800", L: "bg-red-100 text-red-800",
+  D: "bg-slate-200 text-slate-700", T: "bg-amber-100 text-amber-800",
+};
+
+function RecordLine({ r }: { r: MatchRecord }) {
+  return <span>{r.played} played · {r.wins} W · {r.losses} L · {r.draws} D{r.ties ? " · " + r.ties + " T" : ""}{r.win_pct !== null ? " · " + r.win_pct.toFixed(1) + "% wins" : ""}</span>;
+}
+
+function InsightsPanel({ f }: { f: Fixture }) {
+  const info = f.match_insights;
+  if (!info) return <p>Match statistics unavailable.</p>;
+  return <div className="space-y-3">
+    <div>
+      <h4 className="font-bold text-slate-800">Recent form · last 5 recorded WTC Tests</h4>
+      <p className="text-[10px] text-slate-500">Most recent first · completed results only</p>
+      <div className="grid grid-cols-2 gap-2 mt-2">
+        {info.teams.map(t => <div key={t.code} className="bg-white border rounded p-2">
+          <p className="font-bold text-slate-800">{t.code}</p>
+          <div className="flex flex-wrap gap-1 mt-1">
+            {t.recent.map((r, i) => <span key={i} title={r.date + " vs " + r.opponent} className={"rounded px-1.5 py-1 text-center font-bold " + FORM_COLORS[r.result]}>
+              {r.result}<span className="block text-[9px] font-normal">{r.opponent}</span>
+            </span>)}
+            {!t.recent.length && <span>No recorded results</span>}
+          </div>
+          <p className="mt-2 text-[11px]"><RecordLine r={t.form}/></p>
+        </div>)}
+      </div>
+    </div>
+    <div>
+      <h4 className="font-bold text-slate-800">Ground record {info.venue ? "· " + info.venue : ""}</h4>
+      {!info.venue ? <p>Venue not confirmed.</p> : <div className="grid grid-cols-2 gap-2 mt-2">
+        {info.teams.map(t => <div key={t.code} className="bg-white border rounded p-2">
+          <p className="font-bold">{t.code}</p>
+          {t.ground ? <><p className="mt-1"><RecordLine r={t.ground}/></p><p className="text-[10px] text-slate-500">{t.ground_scope}</p></> : <p>No record in available data.</p>}
+        </div>)}
+      </div>}
+      {info.venue && <p className="mt-1 text-[10px] text-slate-500">{info.archive_as_of ? <>Historical sample through {info.archive_as_of} · <a href="https://cricsheet.org/downloads/" target="_blank" rel="noreferrer" className="underline">Cricsheet (ODC-BY)</a>. Not all-time coverage.</> : "Historical archive not yet imported; available WTC records only."}</p>}
+    </div>
+    <div className="border-t pt-2">
+      <h4 className="font-bold text-slate-800">Head-to-head · current WTC cycle</h4>
+      {info.head_to_head.played ? <p>{f.home_team}: <RecordLine r={info.head_to_head}/></p> : <p>No completed meeting recorded this cycle.</p>}
+    </div>
+    <p className="text-[10px] text-slate-500">W = win, L = loss, D = draw, T = tie. Records are descriptive, not guarantees.</p>
+  </div>;
+}
 
 export default function WtcPredictorPage() {
   const [standings, setStandings] = useState<Standing[]>([]);
@@ -182,21 +241,23 @@ export default function WtcPredictorPage() {
 
                 <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
                   <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}</span>
-                  {f.insights && f.insights.length > 0 && (
-                    <button onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
-                      <BrainCircuit className="w-3.5 h-3.5" /> AI Insights
+                  {!isCompleted && (
+                    <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
+                      <BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
                     </button>
                   )}
                 </div>
 
-                {expandedInsights[f.match_id] && (
+                {!isCompleted && expandedInsights[f.match_id] && (
                   <div className="max-w-[90%] md:max-w-lg mx-auto mt-2 bg-slate-50 border border-slate-200 p-3 rounded text-xs text-slate-600">
-                    <div className="flex justify-between font-mono mb-2 text-slate-400">
+                    <InsightsPanel f={f}/>
+                    <h4 className="font-bold mt-3 border-t pt-2">Existing model estimate</h4>
+                    <div className="flex justify-between font-mono my-2 text-slate-500">
                       <span>{f.home_team}: {Math.round(f.prob_home_win*100)}%</span>
                       <span>Draw: {Math.round(f.prob_draw*100)}%</span>
                       <span>{f.away_team}: {Math.round(f.prob_away_win*100)}%</span>
                     </div>
-                    {f.insights?.map((ins, i) => <div key={i}>• {ins}</div>)}
+                    <p className="text-[10px] text-slate-500">Precomputed model probabilities, separate from historical statistics.</p>
                   </div>
                 )}
               </div>

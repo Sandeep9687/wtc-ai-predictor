@@ -9,6 +9,7 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from backend.live_results import load_updates, overlay_results
+from backend.match_insights import add_insights, load_history
 from backend.wtc_engine import (
     Fixture,
     compute_standings,
@@ -126,7 +127,7 @@ def get_wtc_state():
 
     return {
         "standings": standings_payload,
-        "fixtures": raw_list,
+        "fixtures": add_insights(raw_list, load_history()),
     }
 
 
