@@ -3,7 +3,7 @@ import argparse
 import json
 import os
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -32,6 +32,14 @@ def fixture_month(value):
         except (ValueError, TypeError):
             pass
     return None
+
+
+def date_matches(value, start):
+    # Provider dates may use UTC instead of the host country's local calendar.
+    try:
+        return abs((date.fromisoformat(value) - start).days) <= 1
+    except (ValueError, TypeError):
+        return fixture_month(value) == start.strftime("%Y-%m")
 
 
 def identify(match, fixtures, mapping):
@@ -66,9 +74,8 @@ def identify(match, fixtures, mapping):
     candidates = [
         f for f in candidates
         if f["match_id"].rsplit("_", 1)[-1] == ordinal.group(1)
-        and fixture_month(f["start_date"]) == start.strftime("%Y-%m")
         and f["match_id"] not in mapping
-        and (len(f["start_date"]) != 10 or f["start_date"] == start.isoformat())
+        and date_matches(f["start_date"], start)
     ]
     return candidates[0] if len(candidates) == 1 else None
 
@@ -81,6 +88,8 @@ def parse_result(match, fixture):
     except ValueError:
         return None
     status = str(match.get("statusText") or match.get("status") or "").strip().rstrip(".")
+    if status.lower() in ("match ended", "completed") and match.get("status"):
+        status = str(match["status"]).strip().rstrip(".")
     result = None
     if match.get("matchEnded") is True or match.get("matchEnded") is None:
         if re.fullmatch(r"(?:match\s+)?(?:drawn|draw|is drawn|was drawn|ended in a draw)", status, re.I):
@@ -180,9 +189,57 @@ def fetch_matches(key, series_ids=()):
     return matches
 
 
+def discover_active_series(key, fixtures):
+    """Find one relevant international Test series; at most two provider requests."""
+    today = datetime.now(timezone.utc).date()
+    eligible = []
+    for f in fixtures:
+        if f["status"] == "completed":
+            continue
+        try:
+            delta = (date.fromisoformat(f["start_date"]) - today).days
+        except (ValueError, TypeError):
+            continue
+        if -7 <= delta <= 1:
+            eligible.append((abs(delta), f["match_id"], f))
+    if not eligible:
+        return []
+    f = min(eligible, key=lambda row: row[:2])[2]
+    names = {v: k.title() for k, v in TEAMS.items() if len(k) > 3 and k != "windies"}
+    home, away = names[f["home_team"]], names[f["away_team"]]
+    search = f"{away} tour of {home}"
+    payload = request(key, "series", offset=0, search=search)
+    candidates = []
+    for s in payload.get("data") or []:
+        if not isinstance(s, dict) or not s.get("id"):
+            continue
+        name = str(s.get("name", "")).lower()
+        if not all(n.lower() in name for n in (home, away)):
+            continue
+        try:
+            start = date.fromisoformat(str(s.get("startDate"))[:10])
+        except ValueError:
+            continue
+        if start > today + timedelta(days=7) or start < today - timedelta(days=120):
+            continue
+        if s.get("test") is not None and not s.get("test"):
+            continue
+        candidates.append(s)
+    if len(candidates) != 1:
+        print(f"Series discovery: {search}: {len(candidates)} candidates; no guessed IDs.")
+        return []
+    payload = request(key, "series_info", id=candidates[0]["id"])
+    batch = (payload.get("data") or {}).get("matchList")
+    if not isinstance(batch, list):
+        raise RuntimeError("Unexpected CricketData series response.")
+    print(f"Series discovery: {search}: {len(batch)} matches")
+    return batch
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--discover-series", action="store_true", help="Look up one active Test series")
     args = parser.parse_args()
     # Local .env is optional; production uses a GitHub Actions secret.
     try:
@@ -203,11 +260,17 @@ def main():
         raise SystemExit("Use at most two series IDs per hourly run to protect the free API quota.")
     try:
         matches = fetch_matches(key, series_ids)
+        if not series_ids and (args.discover_series or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or datetime.now(timezone.utc).hour in (0, 8, 16)):
+            try:
+                matches.extend(discover_active_series(key, fixtures))
+            except RuntimeError as exc:
+                print(f"Optional series lookup failed: {exc}")
     except RuntimeError as exc:
         raise SystemExit(str(exc)) from None
     updates, unmatched = merge_results(fixtures, matches, previous, mapping)
     changed = sum(previous.get(k) != v for k, v in updates.items())
     print(json.dumps({"provider_matches": len(matches), "changed": changed,
+                      "test_matches": sum(isinstance(m, dict) and str(m.get("matchType", "")).lower() == "test" for m in matches),
                       "unmatched_tests": sorted(set(unmatched)), "dry_run": args.dry_run}, indent=2))
     if changed and not args.dry_run:
         tmp = RESULTS.with_suffix(".tmp")

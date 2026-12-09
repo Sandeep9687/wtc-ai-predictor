@@ -1,5 +1,5 @@
 import unittest
-from backend.update_results import merge_results, identify
+from backend.update_results import merge_results, identify, date_matches
 from backend.live_results import overlay_results
 
 F = {"match_id": "WTC26_PAK_SL_2", "home_team": "PAK", "away_team": "SL",
@@ -26,6 +26,11 @@ class UpdateTests(unittest.TestCase):
                        {"date": "2026-10-12"}, {"matchType": "odi"},
                        {"name": "Pakistan vs Sri Lanka"}]:
             self.assertIsNone(identify({**M, **change}, [F], {}))
+
+    def test_utc_date_boundary(self):
+        from datetime import date
+        self.assertTrue(date_matches("2027-01-04", date(2027, 1, 3)))
+        self.assertFalse(date_matches("2027-01-04", date(2027, 1, 2)))
 
     def test_manual_mapping(self):
         self.assertEqual(identify({**M, "date": "2026-10-12"}, [F],
