@@ -1,1 +1,4486 @@
-{"source":"Cricsheet, ODC-BY 1.0","as_of":null,"grounds":{}}
+{
+  "as_of": "2026-12-01",
+  "from_date": "2001-12-19",
+  "grounds": {
+    "adelaide oval": {
+      "AUS": {
+        "draws": 3,
+        "losses": 2,
+        "played": 21,
+        "ties": 0,
+        "win_pct": 76.2,
+        "wins": 16
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 5,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 16.7,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 4,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 16.7,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "andhra cricket association visakhapatnam district cricket association stadium visakhapatnam": {
+      "ENG": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "antigua recreation ground st john s": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 4,
+        "losses": 0,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 20.0,
+        "wins": 1
+      }
+    },
+    "arnos vale ground kingstown": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "arun jaitley stadium": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "asgiriya stadium kandy": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      }
+    },
+    "bangabandhu national stadium dhaka": {
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "barsapara cricket stadium": {
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "basin reserve wellington": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 3,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 8,
+        "losses": 9,
+        "played": 29,
+        "ties": 0,
+        "win_pct": 41.4,
+        "wins": 12
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 3,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 20.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 4,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "bay oval mount maunganui": {
+      "BAN": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 2,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 4
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "beausejour stadium gros islet st lucia": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "bellerive oval hobart": {
+      "AUS": {
+        "draws": 0,
+        "losses": 2,
+        "played": 8,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 6
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "bir shrestha shahid ruhul amin stadium chittagong": {
+      "BAN": {
+        "draws": 1,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      }
+    },
+    "bir sreshtho flight lieutenant matiur rahman stadium chattogram": {
+      "BAN": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "brabourne stadium mumbai": {
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "brian lara stadium tarouba trinidad": {
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "brisbane cricket ground": {
+      "AUS": {
+        "draws": 4,
+        "losses": 2,
+        "played": 22,
+        "ties": 0,
+        "win_pct": 72.7,
+        "wins": 16
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 5,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 4,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "chittagong stadium": {
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "civil service cricket club stormont belfast": {
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "darren sammy national cricket stadium gros islet st lucia": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 4,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 16.7,
+        "wins": 1
+      }
+    },
+    "dubai international cricket stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 3,
+        "losses": 3,
+        "played": 13,
+        "ties": 0,
+        "win_pct": 53.8,
+        "wins": 7
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "eden gardens kolkata": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 2,
+        "played": 10,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 6
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "eden park auckland": {
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 80.0,
+        "wins": 4
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "edgbaston": {
+      "AUS": {
+        "draws": 1,
+        "losses": 2,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "ENG": {
+        "draws": 3,
+        "losses": 5,
+        "played": 20,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 12
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "feroz shah kotla delhi": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 0,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 4
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "gaddafi stadium lahore": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 2,
+        "losses": 1,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "galle international stadium": {
+      "AUS": {
+        "draws": 0,
+        "losses": 2,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 71.4,
+        "wins": 5
+      },
+      "BAN": {
+        "draws": 2,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 3
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 2,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 3
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 5,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 4,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 42.9,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 4,
+        "losses": 15,
+        "played": 40,
+        "ties": 0,
+        "win_pct": 52.5,
+        "wins": 21
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "great barrier reef arena mackay": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "green park kanpur": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 0,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 4
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "hagley oval christchurch": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 3,
+        "losses": 4,
+        "played": 16,
+        "ties": 0,
+        "win_pct": 56.2,
+        "wins": 9
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "harare sports club": {
+      "BAN": {
+        "draws": 0,
+        "losses": 3,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      }
+    },
+    "headingley": {
+      "AUS": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 6,
+        "played": 18,
+        "ties": 0,
+        "win_pct": 61.1,
+        "wins": 11
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "himachal pradesh cricket association stadium dharamsala": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      }
+    },
+    "holkar cricket stadium indore": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "iqbal stadium faisalabad": {
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 3,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "jade stadium christchurch": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "jsca international stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "kensington oval": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "ENG": {
+        "draws": 2,
+        "losses": 2,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 3,
+        "losses": 7,
+        "played": 14,
+        "ties": 0,
+        "win_pct": 28.6,
+        "wins": 4
+      }
+    },
+    "khan shaheb osman ali stadium fatullah": {
+      "BAN": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "kingsmead durban": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 4
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 9,
+        "played": 16,
+        "ties": 0,
+        "win_pct": 37.5,
+        "wins": 6
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "lord s": {
+      "AUS": {
+        "draws": 1,
+        "losses": 3,
+        "played": 8,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 4
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 11,
+        "losses": 9,
+        "played": 40,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 20
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 3,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 2,
+        "losses": 4,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 3,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 2
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 3
+      },
+      "SL": {
+        "draws": 4,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 4,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "m chinnaswamy stadium bangalore": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 3,
+        "losses": 0,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "m chinnaswamy stadium bengaluru": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "ma chidambaram stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 1,
+        "played": 8,
+        "ties": 0,
+        "win_pct": 62.5,
+        "wins": 5
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "maharashtra cricket association stadium pune": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "malahide cricket ground dublin": {
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "mangaung oval bloemfontein": {
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      }
+    },
+    "manuka oval canberra": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "marrara cricket ground darwin": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "mclean park napier": {
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 2,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "melbourne cricket ground": {
+      "AUS": {
+        "draws": 2,
+        "losses": 5,
+        "played": 22,
+        "ties": 0,
+        "win_pct": 68.2,
+        "wins": 15
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 4,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 28.6,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 3,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "multan cricket stadium": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 2,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 2
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 3,
+        "played": 8,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 4
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      }
+    },
+    "narayanganj osmani stadium fatullah": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "narendra modi stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "national bank cricket arena karachi": {
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 2,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "national cricket stadium st george s grenada": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      }
+    },
+    "national stadium karachi": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 2,
+        "losses": 1,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "newlands": {
+      "AUS": {
+        "draws": 0,
+        "losses": 4,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 2
+      },
+      "ENG": {
+        "draws": 2,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 3,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 20.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 5,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 4,
+        "losses": 4,
+        "played": 27,
+        "ties": 0,
+        "win_pct": 70.4,
+        "wins": 19
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "niranjan shah stadium rajkot": {
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "old trafford": {
+      "AUS": {
+        "draws": 2,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 3,
+        "losses": 1,
+        "played": 16,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 12
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "p saravanamuttu stadium colombo": {
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 6,
+        "played": 13,
+        "ties": 0,
+        "win_pct": 53.8,
+        "wins": 7
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "pallekele international cricket stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 4,
+        "losses": 3,
+        "played": 9,
+        "ties": 0,
+        "win_pct": 22.2,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "perth stadium": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 83.3,
+        "wins": 5
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "providence stadium guyana": {
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      }
+    },
+    "punjab cricket association is bindra stadium mohali chandigarh": {
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "punjab cricket association stadium mohali chandigarh": {
+      "AUS": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 0,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 4
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "queen s park oval port of spain trinidad": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 5,
+        "losses": 2,
+        "played": 10,
+        "ties": 0,
+        "win_pct": 30.0,
+        "wins": 3
+      }
+    },
+    "queens sports club bulawayo": {
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 6
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 2,
+        "losses": 0,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 3
+      }
+    },
+    "r premadasa stadium colombo": {
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "rajiv gandhi international stadium uppal": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 4
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "rawalpindi cricket stadium": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 3,
+        "losses": 5,
+        "played": 12,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 4
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 2,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "riverside ground chester le street": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 5
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "sabina park": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 10,
+        "played": 15,
+        "ties": 0,
+        "win_pct": 26.7,
+        "wins": 4
+      }
+    },
+    "sardar patel stadium motera ahmedabad": {
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "saurashtra cricket association stadium rajkot": {
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "seddon park hamilton": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 2,
+        "losses": 4,
+        "played": 16,
+        "ties": 0,
+        "win_pct": 62.5,
+        "wins": 10
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "senwes park potchefstroom": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "shaheed chandu stadium bogra": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "sharjah cricket stadium": {
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 2,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "sheikh abu naser stadium khulna": {
+      "BAN": {
+        "draws": 1,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "sheikh zayed stadium abu dhabi": {
+      "AUS": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "PAK": {
+        "draws": 4,
+        "losses": 3,
+        "played": 13,
+        "ties": 0,
+        "win_pct": 46.2,
+        "wins": 6
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 2,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "shere bangla national stadium mirpur": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 3,
+        "losses": 17,
+        "played": 29,
+        "ties": 0,
+        "win_pct": 31.0,
+        "wins": 9
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "NZ": {
+        "draws": 2,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 80.0,
+        "wins": 4
+      }
+    },
+    "sinhalese sports club ground": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 2,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 7,
+        "losses": 4,
+        "played": 20,
+        "ties": 0,
+        "win_pct": 45.0,
+        "wins": 9
+      }
+    },
+    "sir vivian richards stadium north sound antigua": {
+      "AUS": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 3,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 3,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 7,
+        "losses": 2,
+        "played": 15,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 6
+      }
+    },
+    "sophia gardens cardiff": {
+      "AUS": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "st george s park gqeberha": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "st george s park port elizabeth": {
+      "AUS": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 4,
+        "played": 10,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 5
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "supersport park": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 3,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 25.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 2,
+        "played": 21,
+        "ties": 0,
+        "win_pct": 85.7,
+        "wins": 18
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "sydney cricket ground": {
+      "AUS": {
+        "draws": 7,
+        "losses": 2,
+        "played": 25,
+        "ties": 0,
+        "win_pct": 64.0,
+        "wins": 16
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 4,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 28.6,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 4,
+        "losses": 3,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "sylhet international cricket stadium": {
+      "BAN": {
+        "draws": 1,
+        "losses": 3,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 42.9,
+        "wins": 3
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "the oval": {
+      "AUS": {
+        "draws": 2,
+        "losses": 3,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 28.6,
+        "wins": 2
+      },
+      "ENG": {
+        "draws": 3,
+        "losses": 8,
+        "played": 23,
+        "ties": 0,
+        "win_pct": 52.2,
+        "wins": 12
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 4,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 28.6,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 4,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 20.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "the rose bowl southampton": {
+      "ENG": {
+        "draws": 3,
+        "losses": 1,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      }
+    },
+    "trent bridge": {
+      "AUS": {
+        "draws": 0,
+        "losses": 3,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 2,
+        "losses": 5,
+        "played": 18,
+        "ties": 0,
+        "win_pct": 61.1,
+        "wins": 11
+      },
+      "IND": {
+        "draws": 2,
+        "losses": 1,
+        "played": 5,
+        "ties": 0,
+        "win_pct": 40.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 2,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 33.3,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "university oval dunedin": {
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "NZ": {
+        "draws": 4,
+        "losses": 0,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 42.9,
+        "wins": 3
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "vidarbha cricket association ground nagpur": {
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "vidarbha cricket association stadium jamtha nagpur": {
+      "AUS": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 71.4,
+        "wins": 5
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "waca perth": {
+      "AUS": {
+        "draws": 1,
+        "losses": 4,
+        "played": 13,
+        "ties": 0,
+        "win_pct": 61.5,
+        "wins": 8
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 4,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 3
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "wanderers stadium": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 75.0,
+        "wins": 3
+      },
+      "BAN": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 66.7,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 1,
+        "played": 4,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 2
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 7,
+        "played": 20,
+        "ties": 0,
+        "win_pct": 60.0,
+        "wins": 12
+      },
+      "SL": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 2,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "wankhede stadium mumbai": {
+      "AUS": {
+        "draws": 0,
+        "losses": 1,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 2,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 57.1,
+        "wins": 4
+      },
+      "NZ": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "warner park st kitts": {
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 2,
+        "losses": 1,
+        "played": 3,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    },
+    "windsor park roseau": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 4,
+        "played": 6,
+        "ties": 0,
+        "win_pct": 16.7,
+        "wins": 1
+      }
+    },
+    "zahur ahmed chowdhury stadium chattogram": {
+      "BAN": {
+        "draws": 1,
+        "losses": 5,
+        "played": 7,
+        "ties": 0,
+        "win_pct": 14.3,
+        "wins": 1
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SL": {
+        "draws": 1,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      },
+      "WI": {
+        "draws": 0,
+        "losses": 1,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 50.0,
+        "wins": 1
+      }
+    },
+    "zahur ahmed chowdhury stadium chittagong": {
+      "AUS": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "BAN": {
+        "draws": 5,
+        "losses": 5,
+        "played": 11,
+        "ties": 0,
+        "win_pct": 9.1,
+        "wins": 1
+      },
+      "ENG": {
+        "draws": 0,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 2
+      },
+      "IND": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "NZ": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "PAK": {
+        "draws": 0,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 100.0,
+        "wins": 1
+      },
+      "SA": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "SL": {
+        "draws": 2,
+        "losses": 0,
+        "played": 2,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "WI": {
+        "draws": 1,
+        "losses": 0,
+        "played": 1,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      }
+    }
+  },
+  "source": "Cricsheet, ODC-BY 1.0",
+  "source_url": "https://cricsheet.org/downloads/tests_male_json.zip"
+}
