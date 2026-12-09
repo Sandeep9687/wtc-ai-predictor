@@ -86,11 +86,11 @@ def compute_standings(
     }
 
     for f in fixtures:
-        effective_outcome = user_picks.get(f.match_id, f.outcome)
+        effective_outcome = f.outcome if f.status == "completed" else user_picks.get(f.match_id, f.outcome)
         if not effective_outcome:
             continue
 
-        pen_override = user_penalties.get(f.match_id, {})
+        pen_override = {} if f.status == "completed" else user_penalties.get(f.match_id, {})
         h_pen = pen_override.get("home", f.home_penalty)
         a_pen = pen_override.get("away", f.away_penalty)
 
@@ -158,14 +158,14 @@ def run_monte_carlo_simulation(
         total_matches[h_idx] += 1
         total_matches[a_idx] += 1
 
-        pen_override = user_penalties.get(f.match_id, {})
+        pen_override = {} if f.status == "completed" else user_penalties.get(f.match_id, {})
         h_pen = pen_override.get("home", f.home_penalty)
         a_pen = pen_override.get("away", f.away_penalty)
 
         base_points[h_idx] -= h_pen
         base_points[a_idx] -= a_pen
 
-        locked_outcome = user_picks.get(f.match_id, f.outcome)
+        locked_outcome = f.outcome if f.status == "completed" else user_picks.get(f.match_id, f.outcome)
         if locked_outcome:
             if locked_outcome == "HOME_WIN":
                 base_points[h_idx] += POINTS_WIN
@@ -189,7 +189,7 @@ def run_monte_carlo_simulation(
         a_idx = team_idx[f.away_team]
 
         probs = np.array([f.prob_home_win, f.prob_draw, f.prob_away_win], dtype=np.float64)
-        probs = probs / probs.sum()  # Normalize safety check
+        probs = probs / probs.sum() if np.isfinite(probs).all() and (probs >= 0).all() and probs.sum() > 0 else np.array([0.33, 0.34, 0.33])
 
         # 0 = Home Win, 1 = Draw, 2 = Away Win
         outcomes = rng.choice(3, size=n_simulations, p=probs)
@@ -233,7 +233,7 @@ def compute_match_leverage(
     """
     user_picks = dict(user_picks or {})
     target = next((f for f in fixtures if f.match_id == target_match_id), None)
-    if not target:
+    if not target or target.status == "completed":
         return {}
 
     baseline = run_monte_carlo_simulation(fixtures, user_picks, n_simulations=4000)

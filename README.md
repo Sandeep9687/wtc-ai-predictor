@@ -1,5 +1,44 @@
-# wtc-ai-predictor
-# source venv/bin/activate
-# npm run dev
-# python backend/update_results.py
-# uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+# WTC 2025–2027 Predictor
+
+Next.js frontend + FastAPI/NumPy backend with precomputed ML probabilities.
+
+## Local setup (from repository root)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+## CricketData updates
+
+Add repository secret **CRICAPI_KEY** in GitHub Settings → Secrets and variables → Actions. Do not put the actual key in a source file. Under Actions → Sync WTC results → Run workflow, run the first sync manually. Scheduled runs are hourly (minute 17 UTC); GitHub may delay or disable schedules for inactive repositories. The updater writes only backend/data/live_results.json and never trains the model. The original datasets stay unchanged. Existing completed results are never overwritten.
+
+For local testing, copy .env.example to .env and fill in CRICAPI_KEY, then run:
+
+```bash
+python -m unittest discover -s backend/tests -p 'test_updates.py'
+python -m backend.update_results --dry-run
+python -m backend.update_results
+```
+
+The updater uses at most two currentMatches pages per run. Optional variable CRICDATA_SERIES_IDS (at most two comma-separated provider series IDs) enables additional series lookups. At 24 scheduled runs that is at most 96 calls/day including both series; manual runs/retries can exceed the free quota. Use fewer series IDs or less frequent runs if needed.
+
+**Fixture data caveat:** the existing 71 fixtures have month-only dates and hardcoded results; the historical schedule/standings have not been independently verified. Automatically match by team pair + numbered Test + scheduled month; ambiguous, rescheduled or unknown fixtures are skipped. For a verified provider match ID, edit backend/data/provider_match_ids.json with internal match ID as key and CricketData ID as value. Do not guess IDs. Correct erroneous base fixtures in both original JSON datasets and regenerate predictions as needed. No automatic over-rate penalty corrections or historical audit. Live scores are hourly snapshots, not ball-by-ball. Provider coverage, licensing and availability must be confirmed before public launch.
+
+## Vercel (two projects from the same repository)
+
+1. Backend: choose the FastAPI framework, repository root (not backend/), Python 3.12. Root main.py exports the existing app and root requirements.txt includes inference-only dependencies. Set WTC_RESULTS_URL to https://raw.githubusercontent.com/Sandeep9687/wtc-ai-predictor/main/backend/data/live_results.json. Deploy and open /docs and /api/wtc-state.
+2. Frontend: choose Next.js with root directory frontend. Set BACKEND_URL to your backend deployment origin (https://...vercel.app, no /api suffix). Deploy. For a public website the backend must accept the frontend rewrite requests without deployment protection blocking them.
+3. Browser refreshes the website data every five minutes and after selections. API reads the GitHub result snapshot (60-second per-instance cache, falling back to last available/bundled data on fetch failure); raw GitHub caching can add delay. No database or Vercel Cron required. GitHub Actions commits persist independent of Vercel redeploys.
+
+ML training remains local: install backend/requirements.txt if you need to regenerate predictions; see backend/data_pipeline.py and backend/ml_predictor.py. The model uses simulated training data, not independently validated historical training observations.

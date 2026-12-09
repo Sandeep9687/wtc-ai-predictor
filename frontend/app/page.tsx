@@ -24,7 +24,9 @@ interface Fixture {
   away_team: string;
   venue: string;
   start_date: string;
-  status: "completed" | "upcoming";
+  status: "completed" | "upcoming" | "live";
+  result_description?: string;
+  score?: { inning?: string; r?: number; w?: number; o?: number }[];
   outcome: string | null;
   prob_home_win: number;
   prob_draw: number;
@@ -51,34 +53,50 @@ export default function WtcPredictorPage() {
   const [userPicks, setUserPicks] = useState<Record<string, string>>({});
   const [expandedInsights, setExpandedInsights] = useState<Record<string, boolean>>({});
 
-  useEffect(() => {
-    const loadInitialState = async () => {
-      const res = await fetch("/api/wtc-state");
-      const data = await res.json();
-      setStandings(data.standings || []);
-      setFixtures(data.fixtures || []);
-      
-      const ranks: Record<string, number> = {};
-      data.standings.forEach((team: Standing) => { ranks[team.code] = team.rank; });
-      setBaselineRanks(ranks);
-    };
-    loadInitialState();
-  }, []);
+  const [error, setError] = useState("");
+  const [lastRefresh, setLastRefresh] = useState("");
 
-  const runSimulation = async (updatedPicks: Record<string, string>) => {
-    const res = await fetch("/api/simulate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_picks: updatedPicks, n_simulations: 2000 }),
-    });
-    const data = await res.json();
-    setStandings(data.standings || []);
-  };
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      try {
+        const res = await fetch("/api/wtc-state", { cache: "no-store", signal: controller.signal });
+        if (!res.ok) throw new Error("Unable to load standings");
+        const data = await res.json() as { standings: Standing[]; fixtures: Fixture[] };
+        const eligible = new Set(data.fixtures.filter(f => f.status !== "completed").map(f => f.match_id));
+        const picks = Object.fromEntries(Object.entries(userPicks).filter(([id]) => eligible.has(id)));
+        let next = data.standings;
+        if (Object.keys(picks).length) {
+          const sim = await fetch("/api/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user_picks: picks, n_simulations: 2000 }),
+            signal: controller.signal,
+          });
+          if (!sim.ok) throw new Error("Unable to simulate standings");
+          next = (await sim.json()).standings;
+        }
+        if (!active) return;
+        setFixtures(data.fixtures);
+        setBaselineRanks(Object.fromEntries(data.standings.map(t => [t.code, t.rank])));
+        setStandings(next);
+        if (Object.keys(picks).length !== Object.keys(userPicks).length) setUserPicks(picks);
+        setError("");
+        setLastRefresh(new Date().toLocaleTimeString());
+      } catch {
+        if (active) setError("Unable to refresh data. Retrying automatically.");
+      } finally {
+        if (active) timer = setTimeout(refresh, 300000);
+      }
+    };
+    refresh();
+    return () => { active = false; controller.abort(); clearTimeout(timer); };
+  }, [userPicks]);
 
   const handlePick = (matchId: string, outcome: string) => {
-    const newPicks = { ...userPicks, [matchId]: outcome };
-    setUserPicks(newPicks);
-    runSimulation(newPicks);
+    setUserPicks(prev => ({ ...prev, [matchId]: outcome }));
   };
 
   const renderRankMovement = (team: Standing) => {
@@ -96,7 +114,8 @@ export default function WtcPredictorPage() {
   };
 
   const getMiddleText = (f: Fixture) => {
-    if (f.status === "upcoming") return "Draw";
+    if (f.status !== "completed") return "Draw";
+    if (f.outcome === "TIE") return "Tie";
     if (f.outcome === "HOME_WIN") return "Def";
     if (f.outcome === "AWAY_WIN") return "Def By";
     return "Draw";
@@ -108,6 +127,8 @@ export default function WtcPredictorPage() {
       <header className="flex justify-between items-end mb-8 border-b border-slate-200 pb-4">
         <div>
           <h1 className="text-3xl font-extrabold text-[#1a237e] tracking-tight">WTC 2025–2027 Predictor</h1>
+          <p className="text-xs text-slate-500">{lastRefresh ? "Last checked: " + lastRefresh : "Loading standings…"} · Results synced hourly</p>
+          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </div>
       </header>
 
@@ -125,10 +146,14 @@ export default function WtcPredictorPage() {
                 <div className="text-center mb-3">
                   <h3 className="font-bold text-lg text-slate-800">{f.home_team} vs {f.away_team}</h3>
                   <p className="text-xs text-slate-500">{f.start_date}</p>
+                  {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
+                  {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
+                  {f.score?.map((s, i) => <p key={i} className="text-xs text-slate-600">{s.inning}: {s.r}/{s.w} ({s.o} ov)</p>)}
                 </div>
                 
                 <div className="flex h-14 mx-auto max-w-[90%] md:max-w-lg rounded overflow-hidden">
                   <button 
+                    disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "HOME_WIN")}
                     className={`flex-1 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
                   >
@@ -136,6 +161,7 @@ export default function WtcPredictorPage() {
                   </button>
 
                   <button 
+                    disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "DRAW")}
                     className={`w-20 flex items-center justify-center font-semibold text-sm transition-colors ${
                       (isCompleted && f.outcome === "DRAW") || (!isCompleted && currentPick === "DRAW")
@@ -146,6 +172,7 @@ export default function WtcPredictorPage() {
                   </button>
 
                   <button 
+                    disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "AWAY_WIN")}
                     className={`flex-1 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
                   >
@@ -154,7 +181,7 @@ export default function WtcPredictorPage() {
                 </div>
 
                 <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
-                  <span className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">More Options +</span>
+                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}</span>
                   {f.insights && f.insights.length > 0 && (
                     <button onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
                       <BrainCircuit className="w-3.5 h-3.5" /> AI Insights
@@ -183,7 +210,7 @@ export default function WtcPredictorPage() {
             <div className="p-4 border-b border-slate-200">
               <h2 className="font-extrabold text-[22px] text-[#1a237e] uppercase tracking-tight">WTC Standings Table</h2>
               <p className="text-[11px] text-slate-500 mt-1">
-                The table will change automatically based on your predictions. The actual table is updated at the conclusion of a Test Series.
+                The table will change automatically based on your predictions. Completed results are locked when CricketData synchronization succeeds.
               </p>
             </div>
             

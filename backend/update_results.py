@@ -1,96 +1,219 @@
-# backend/update_results.py
-import os
+"""Fetch CricketData once, update a small persistent result overlay, then exit."""
+import argparse
 import json
-import requests
-from dotenv import load_dotenv
+import os
+import re
+from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-# 1. Securely load API Key from .env file
-load_dotenv()
-API_KEY = os.getenv("CRICKET_API_KEY")
+DATA = Path(__file__).resolve().parent / "data"
+FIXTURES = DATA / "fixtures_2025_2027.json"
+RESULTS = DATA / "live_results.json"
+MAPPING = DATA / "provider_match_ids.json"
+TEAMS = dict(zip(
+    ("australia", "bangladesh", "england", "india", "new zealand",
+     "pakistan", "south africa", "sri lanka", "west indies"),
+    ("AUS", "BAN", "ENG", "IND", "NZ", "PAK", "SA", "SL", "WI"),
+))
+TEAMS.update({v.lower(): v for v in tuple(TEAMS.values())})
+TEAMS.update({"rsa": "SA", "nzl": "NZ", "windies": "WI", "saf": "SA"})
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
-FIXTURES_FILE = DATA_DIR / "fixtures_2025_2027.json"
 
-# Map full API team names to our 3-letter codes
-TEAM_MAP = {
-    "India": "IND", "Australia": "AUS", "England": "ENG",
-    "New Zealand": "NZ", "South Africa": "SA", "Pakistan": "PAK",
-    "Sri Lanka": "SL", "West Indies": "WI", "Bangladesh": "BAN"
-}
+def team(value):
+    return TEAMS.get(" ".join(str(value).lower().split()))
 
-def fetch_and_update_matches():
-    if not API_KEY:
-        print("❌ Error: CRICKET_API_KEY not found in .env file.")
-        return
 
-    print("Fetching latest match results from CricketData API...")
-    url = f"https://api.cricketdata.org/v1/matches?apikey={API_KEY}&offset=0"
+def fixture_month(value):
+    for fmt in ("%b %Y", "%B %Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(value, fmt).strftime("%Y-%m")
+        except (ValueError, TypeError):
+            pass
+    return None
 
-    
-    # Add a standard browser User-Agent to bypass the API's security firewall
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    }
-    
+
+def identify(match, fixtures, mapping):
+    if str(match.get("matchType", "")).lower() != "test":
+        return None
+    names = match.get("teams") or [
+        x.get("name") for x in match.get("teamInfo", []) if isinstance(x, dict)
+    ]
+    if not isinstance(names, list) or len(names) != 2:
+        return None
+    teams = {team(n) for n in names}
+    if None in teams or len(teams) != 2:
+        return None
     try:
-        # Pass the headers and a 15-second timeout
-        response = requests.get(url, headers=headers, timeout=15)
-        data = response.json()
-    except Exception as e:
-        print(f"❌ API Request Failed: {e}")
-        return
+        start = date.fromisoformat(str(match.get("date") or match.get("dateTimeGMT"))[:10])
+    except ValueError:
+        return None
+    provider_id = match.get("id")
+    if not isinstance(provider_id, str) or not provider_id:
+        return None
+    candidates = [f for f in fixtures
+                  if {f["home_team"], f["away_team"]} == teams]
+    # Explicit ID mappings allow dates to be corrected without guessing.
+    mapped = [f for f in candidates if mapping.get(f["match_id"]) == provider_id]
+    if len(mapped) == 1:
+        return mapped[0]
+    if provider_id in mapping.values():
+        return None
+    ordinal = re.search(r"\b(\d+)(?:st|nd|rd|th)\s+test\b", str(match.get("name", "")), re.I)
+    if not ordinal:
+        return None
+    candidates = [
+        f for f in candidates
+        if f["match_id"].rsplit("_", 1)[-1] == ordinal.group(1)
+        and fixture_month(f["start_date"]) == start.strftime("%Y-%m")
+        and f["match_id"] not in mapping
+        and (len(f["start_date"]) != 10 or f["start_date"] == start.isoformat())
+    ]
+    return candidates[0] if len(candidates) == 1 else None
 
-    if data.get("status") != "success":
-        print("❌ Failed to authenticate with API. Check your API Key.")
-        return
 
-    # Load our existing WTC fixtures
-    with open(FIXTURES_FILE, "r") as f:
-        fixtures = json.load(f)
+def parse_result(match, fixture):
+    start = str(match.get("date") or match.get("dateTimeGMT"))[:10]
+    try:
+        if date.fromisoformat(start) > datetime.now(timezone.utc).date():
+            return None
+    except ValueError:
+        return None
+    status = str(match.get("statusText") or match.get("status") or "").strip().rstrip(".")
+    result = None
+    if match.get("matchEnded") is True or match.get("matchEnded") is None:
+        if re.fullmatch(r"(?:match\s+)?(?:drawn|draw|is drawn|was drawn|ended in a draw)", status, re.I):
+            result = "DRAW"
+        elif re.fullmatch(r"(?:match\s+)?(?:tied|tie|was tied|ended in a tie)", status, re.I):
+            result = "TIE"
+        else:
+            winner = re.match(r"^(.+?)\s+won\b", status, re.I)
+            code = team(winner.group(1)) if winner else None
+            if code == fixture["home_team"]:
+                result = "HOME_WIN"
+            elif code == fixture["away_team"]:
+                result = "AWAY_WIN"
+    if result:
+        return {"status": "completed", "outcome": result,
+                "provider_match_id": match["id"], "start_date": start,
+                "result_description": status}
+    if match.get("matchStarted") is True and match.get("matchEnded") is False:
+        score = []
+        for s in match.get("score") or []:
+            if isinstance(s, dict):
+                score.append({k: s[k] for k in ("inning", "r", "w", "o") if k in s})
+        return {"status": "live", "outcome": None, "provider_match_id": match["id"],
+                "start_date": start, "result_description": status, "score": score}
+    return None
 
-    updated_count = 0
 
-    for match in data.get("data", []):
-        # We only care about completed Test Matches
-        if match.get("matchType") != "test" or match.get("status") != "Match ended":
+def merge_results(fixtures, matches, previous, explicit_mapping):
+    mapping = dict(explicit_mapping)
+    for mid, update in previous.items():
+        mapping.setdefault(mid, update["provider_match_id"])
+    updates = dict(previous)
+    pending = {}
+    unmatched = []
+    for match in matches:
+        if not isinstance(match, dict):
             continue
-
-        team1 = match["teamInfo"][0]["name"]
-        team2 = match["teamInfo"][1]["name"]
-        
-        code1 = TEAM_MAP.get(team1)
-        code2 = TEAM_MAP.get(team2)
-
-        # Skip if teams are not part of the WTC cycle (e.g., Zimbabwe, Ireland)
-        if not code1 or not code2:
+        fixture = identify(match, fixtures, mapping)
+        if fixture is None:
+            if str(match.get("matchType", "")).lower() == "test":
+                unmatched.append(str(match.get("name", ""))[:120])
             continue
+        mid = fixture["match_id"]
+        if fixture["status"] == "completed" or previous.get(mid, {}).get("status") == "completed":
+            continue
+        update = parse_result(match, fixture)
+        if update:
+            pending.setdefault(mid, []).append(update)
+    for mid, candidates in pending.items():
+        # Conflicting IDs or final outcomes must never be guessed.
+        if len({c["provider_match_id"] for c in candidates}) != 1:
+            continue
+        completed = [c for c in candidates if c["status"] == "completed"]
+        if len({c["outcome"] for c in completed}) > 1:
+            continue
+        update = completed[0] if completed else candidates[0]
+        if any(k != mid and v["provider_match_id"] == update["provider_match_id"]
+               for k, v in updates.items()):
+            continue
+        updates[mid] = update
+    return updates, unmatched
 
-        match_status_text = match.get("statusText", "").lower()
-        
-        # Determine the winner from the API text (e.g., "India won by 434 runs")
-        outcome = "DRAW"
-        winner_code = None
-        
-        if team1.lower() in match_status_text and "won" in match_status_text:
-            winner_code = code1
-        elif team2.lower() in match_status_text and "won" in match_status_text:
-            winner_code = code2
-        elif "draw" not in match_status_text:
-            continue # In case of abandoned matches
 
-        # Find the next upcoming match between these two teams in our JSON
-        for f in fixtures:
-            if f["status"] == "upcoming" and (f["home_team"] in [code1, code2]) and (f["away_team"] in [code1, code2]):
-                
-                if outcome != "DRAW":
-                    outcome = "HOME_WIN" if f["home_team"] == winner_code else "AWAY_WIN"
-                
-                f["status"] = "completed"
-                f["outcome"] = outcome
-                
-                print(f"✅ Match Updated: {f['home_team']} vs {f['away_team']} -> {outcome}")
-                updated_count += 1
-                break # Only update the first chronological upcoming match between them
+def request(key, endpoint, **params):
+    url = "https://api.cricapi.com/v1/" + endpoint + "?" + urlencode({"apikey": key, **params})
+    try:
+        with urlopen(url, timeout=20) as response:
+            payload = json.load(response)
+    except Exception:
+        raise RuntimeError("CricketData request failed (network or HTTP error).") from None
+    if not isinstance(payload, dict) or payload.get("status") != "success":
+        raise RuntimeError("CricketData rejected the request; check your key and quota.")
+    return payload
 
-    # Save the updated fixtures and rebuild
+
+def fetch_matches(key, series_ids=()):
+    matches = []
+    offset = 0
+    for _ in range(2):
+        payload = request(key, "currentMatches", offset=offset)
+        batch = payload.get("data")
+        if not isinstance(batch, list):
+            raise RuntimeError("Unexpected CricketData response.")
+        matches.extend(batch)
+        offset += len(batch)
+        total = (payload.get("info") or {}).get("totalRows")
+        if not batch or (isinstance(total, int) and offset >= total):
+            break
+        if len(batch) < 25 and total is None:
+            break
+    for sid in series_ids:
+        payload = request(key, "series_info", id=sid)
+        batch = (payload.get("data") or {}).get("matchList")
+        if not isinstance(batch, list):
+            raise RuntimeError("Unexpected CricketData series response.")
+        matches.extend(batch)
+    return matches
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    # Local .env is optional; production uses a GitHub Actions secret.
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(DATA.parent.parent / ".env")
+        load_dotenv(DATA.parent / ".env")
+        load_dotenv(DATA.parent.parent / ".venv" / ".env")
+    except ImportError:
+        pass
+    key = os.getenv("CRICAPI_KEY") or os.getenv("CRICKET_API_KEY") or os.getenv("CRICKETDATA_API_KEY")
+    if not key:
+        raise SystemExit("Set CRICAPI_KEY in your environment (never commit the key).")
+    fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
+    previous = json.loads(RESULTS.read_text(encoding="utf-8"))
+    mapping = json.loads(MAPPING.read_text(encoding="utf-8"))
+    series_ids = [s.strip() for s in os.getenv("CRICDATA_SERIES_IDS", "").split(",") if s.strip()]
+    if len(series_ids) > 2:
+        raise SystemExit("Use at most two series IDs per hourly run to protect the free API quota.")
+    try:
+        matches = fetch_matches(key, series_ids)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from None
+    updates, unmatched = merge_results(fixtures, matches, previous, mapping)
+    changed = sum(previous.get(k) != v for k, v in updates.items())
+    print(json.dumps({"provider_matches": len(matches), "changed": changed,
+                      "unmatched_tests": sorted(set(unmatched)), "dry_run": args.dry_run}, indent=2))
+    if changed and not args.dry_run:
+        tmp = RESULTS.with_suffix(".tmp")
+        tmp.write_text(json.dumps(updates, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        tmp.replace(RESULTS)
+
+
+if __name__ == "__main__":
+    main()

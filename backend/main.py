@@ -2,12 +2,13 @@
 import json
 import math
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
+from backend.live_results import load_updates, overlay_results
 from backend.wtc_engine import (
     Fixture,
     compute_standings,
@@ -27,7 +28,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -52,7 +53,7 @@ def load_fixtures_from_disk() -> Tuple[List[Fixture], List[Dict[str, Any]]]:
     with open(file_path, "r", encoding="utf-8") as f:
         raw_fixtures = json.load(f)
 
-    sanitized_fixtures = clean_nan_values(raw_fixtures)
+    sanitized_fixtures = overlay_results(clean_nan_values(raw_fixtures), load_updates())
 
     fixture_objects = []
     for item in sanitized_fixtures:
@@ -72,16 +73,16 @@ def load_fixtures_from_disk() -> Tuple[List[Fixture], List[Dict[str, Any]]]:
                 outcome=outcome,
                 home_penalty=int(item.get("home_penalty") or 0),
                 away_penalty=int(item.get("away_penalty") or 0),
-                prob_home_win=float(item.get("prob_home_win") or 0.33),
-                prob_draw=float(item.get("prob_draw") or 0.34),
-                prob_away_win=float(item.get("prob_away_win") or 0.33),
+                prob_home_win=float(item["prob_home_win"] if item.get("prob_home_win") is not None else 0.33),
+                prob_draw=float(item["prob_draw"] if item.get("prob_draw") is not None else 0.34),
+                prob_away_win=float(item["prob_away_win"] if item.get("prob_away_win") is not None else 0.33),
             )
         )
     return fixture_objects, sanitized_fixtures
 
 
 class SimulateRequest(BaseModel):
-    user_picks: Dict[str, str] = Field(default_factory=dict)
+    user_picks: Dict[str, Literal["HOME_WIN", "AWAY_WIN", "DRAW", "TIE"]] = Field(default_factory=dict)
     user_penalties: Dict[str, Dict[str, int]] = Field(default_factory=dict)
     n_simulations: int = Field(default=5000, ge=1000, le=20000)
 
@@ -91,12 +92,12 @@ def root():
     return RedirectResponse(url="/docs")
 
 
-@app.get("/api/health")
+@app.get("/api/health", tags=["System"])
 def health_check():
     return {"status": "healthy", "cycle": "WTC 2025-2027"}
 
 
-@app.get("/api/wtc-state")
+@app.get("/api/wtc-state", tags=["WTC"])
 def get_wtc_state():
     fixtures, raw_list = load_fixtures_from_disk()
 
@@ -129,9 +130,15 @@ def get_wtc_state():
     }
 
 
-@app.post("/api/simulate")
+@app.post("/api/simulate", tags=["Predictions"])
 def simulate_scenarios(req: SimulateRequest):
     fixtures, _ = load_fixtures_from_disk()
+
+    eligible = {f.match_id for f in fixtures if f.status != "completed"}
+    req.user_picks = {k: v for k, v in req.user_picks.items() if k in eligible}
+    req.user_penalties = {k: {side: max(0, min(12, value)) for side, value in v.items()
+                              if side in ("home", "away")}
+                          for k, v in req.user_penalties.items() if k in eligible}
 
     updated_standings = compute_standings(
         fixtures=fixtures,
@@ -172,12 +179,15 @@ def simulate_scenarios(req: SimulateRequest):
     }
 
 
-@app.get("/api/leverage/{match_id}")
+@app.get("/api/leverage/{match_id}", tags=["Predictions"])
 def get_match_leverage(match_id: str):
     fixtures, _ = load_fixtures_from_disk()
     match_exists = any(f.match_id == match_id for f in fixtures)
     if not match_exists:
         raise HTTPException(status_code=404, detail=f"Match ID '{match_id}' not found.")
+
+    if any(f.match_id == match_id and f.status == "completed" for f in fixtures):
+        raise HTTPException(status_code=409, detail="Match already completed.")
 
     leverage_data = compute_match_leverage(fixtures, target_match_id=match_id)
     return {"match_id": match_id, "leverage": leverage_data}
