@@ -18,7 +18,11 @@ TEAMS = dict(zip(
     ("AUS", "BAN", "ENG", "IND", "NZ", "PAK", "SA", "SL", "WI"),
 ))
 TEAMS.update({v.lower(): v for v in tuple(TEAMS.values())})
-TEAMS.update({"rsa": "SA", "nzl": "NZ", "windies": "WI", "saf": "SA"})
+TEAMS.update({"rsa": "SA", "nzl": "NZ", "windies": "WI", "saf": "SA", "wi": "WI"})
+TEAM_NAMES = dict(zip(("AUS","BAN","ENG","IND","NZ","PAK","SA","SL","WI"), ("Australia","Bangladesh","England","India","New Zealand","Pakistan","South Africa","Sri Lanka","West Indies")))
+REQUEST_LIMIT = 100
+REQUEST_COUNT = 0
+QUOTA_REMAINING = None
 
 
 def team(value):
@@ -84,7 +88,10 @@ def parse_result(match, fixture):
     start = str(match.get("date") or match.get("dateTimeGMT"))[:10]
     try:
         if date.fromisoformat(start) > datetime.now(timezone.utc).date():
-            return None
+            metadata = {"provider_match_id": match["id"], "start_date": start}
+            if isinstance(match.get("venue"), str) and match["venue"].strip():
+                metadata["venue"] = match["venue"].strip()
+            return {"status": "upcoming", "outcome": None, **metadata}
     except ValueError:
         return None
     status = str(match.get("statusText") or match.get("status") or "").strip().rstrip(".")
@@ -98,30 +105,32 @@ def parse_result(match, fixture):
             result = "TIE"
         else:
             winner = re.match(r"^(.+?)\s+won\b", status, re.I)
-            code = team(winner.group(1)) if winner else None
+            code = team(match.get("matchWinner")) or (team(winner.group(1)) if winner else None)
             if code == fixture["home_team"]:
                 result = "HOME_WIN"
             elif code == fixture["away_team"]:
                 result = "AWAY_WIN"
-    if result:
-        return {"status": "completed", "outcome": result,
-                "provider_match_id": match["id"], "start_date": start,
+    metadata = {"provider_match_id": match["id"], "start_date": start,
                 "result_description": status}
+    if isinstance(match.get("venue"), str) and match["venue"].strip():
+        metadata["venue"] = match["venue"].strip()
+    if result:
+        return {"status": "completed", "outcome": result, **metadata}
     if match.get("matchStarted") is True and match.get("matchEnded") is False:
-        score = []
-        for s in match.get("score") or []:
-            if isinstance(s, dict):
-                score.append({k: s[k] for k in ("inning", "r", "w", "o") if k in s})
-        return {"status": "live", "outcome": None, "provider_match_id": match["id"],
-                "start_date": start, "result_description": status, "score": score}
+        return {"status": "live", "outcome": None, **metadata}
+    if match.get("matchStarted") is False and match.get("matchEnded") is not True:
+        return {"status": "upcoming", "outcome": None, **metadata}
     return None
 
 
 def merge_results(fixtures, matches, previous, explicit_mapping):
+    """Update only originally unfinished fixtures. Final results stay locked."""
     mapping = dict(explicit_mapping)
     for mid, update in previous.items():
-        mapping.setdefault(mid, update["provider_match_id"])
-    updates = dict(previous)
+        if update.get("provider_match_id"):
+            mapping.setdefault(mid, update["provider_match_id"])
+    updates = {mid: {k: v for k, v in update.items() if k != "score"}
+               for mid, update in previous.items()}
     pending = {}
     unmatched = []
     for match in matches:
@@ -136,24 +145,31 @@ def merge_results(fixtures, matches, previous, explicit_mapping):
         if fixture["status"] == "completed" or previous.get(mid, {}).get("status") == "completed":
             continue
         update = parse_result(match, fixture)
-        if update:
-            pending.setdefault(mid, []).append(update)
+        if not update:
+            continue
+        if previous.get(mid, {}).get("status") == "live" and update["status"] == "upcoming":
+            continue
+        pending.setdefault(mid, []).append(update)
     for mid, candidates in pending.items():
-        # Conflicting IDs or final outcomes must never be guessed.
         if len({c["provider_match_id"] for c in candidates}) != 1:
             continue
         completed = [c for c in candidates if c["status"] == "completed"]
         if len({c["outcome"] for c in completed}) > 1:
             continue
-        update = completed[0] if completed else candidates[0]
-        if any(k != mid and v["provider_match_id"] == update["provider_match_id"]
+        pool = completed or [c for c in candidates if c["status"] == "live"] or candidates
+        update = max(pool, key=lambda c: bool(c.get("venue")))
+        if any(k != mid and v.get("provider_match_id") == update["provider_match_id"]
                for k, v in updates.items()):
             continue
-        updates[mid] = update
+        updates[mid] = {**updates.get(mid, {}), **update}
     return updates, unmatched
 
 
 def request(key, endpoint, **params):
+    global REQUEST_COUNT, QUOTA_REMAINING
+    if REQUEST_COUNT >= REQUEST_LIMIT or (QUOTA_REMAINING is not None and QUOTA_REMAINING <= 3):
+        raise RuntimeError("Request budget reached; continue on the next sync.")
+    REQUEST_COUNT += 1
     url = "https://api.cricapi.com/v1/" + endpoint + "?" + urlencode({"apikey": key, **params})
     try:
         with urlopen(url, timeout=20) as response:
@@ -162,6 +178,9 @@ def request(key, endpoint, **params):
         raise RuntimeError("CricketData request failed (network or HTTP error).") from None
     if not isinstance(payload, dict) or payload.get("status") != "success":
         raise RuntimeError("CricketData rejected the request; check your key and quota.")
+    info = payload.get("info") or {}
+    if isinstance(info.get("hitsToday"), int) and isinstance(info.get("hitsLimit"), int):
+        QUOTA_REMAINING = max(0, info["hitsLimit"] - info["hitsToday"])
     return payload
 
 
@@ -205,8 +224,7 @@ def discover_active_series(key, fixtures):
     if not eligible:
         return []
     f = min(eligible, key=lambda row: row[:2])[2]
-    names = {v: k.title() for k, v in TEAMS.items() if len(k) > 3 and k != "windies"}
-    home, away = names[f["home_team"]], names[f["away_team"]]
+    home, away = TEAM_NAMES[f["home_team"]], TEAM_NAMES[f["away_team"]]
     search = f"{away} tour of {home}"
     payload = request(key, "series", offset=0, search=search)
     candidates = []
@@ -222,7 +240,7 @@ def discover_active_series(key, fixtures):
             continue
         if start > today + timedelta(days=7) or start < today - timedelta(days=120):
             continue
-        if s.get("test") is not None and not s.get("test"):
+        if s.get("test") in (0, "0"):
             continue
         candidates.append(s)
     if len(candidates) != 1:
@@ -237,11 +255,12 @@ def discover_active_series(key, fixtures):
 
 
 def main():
+    global REQUEST_LIMIT, REQUEST_COUNT, QUOTA_REMAINING
+    REQUEST_LIMIT, REQUEST_COUNT, QUOTA_REMAINING = 4, 0, None
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--discover-series", action="store_true", help="Look up one active Test series")
     args = parser.parse_args()
-    # Local .env is optional; production uses a GitHub Actions secret.
     try:
         from dotenv import load_dotenv
         load_dotenv(DATA.parent.parent / ".env")
@@ -257,19 +276,71 @@ def main():
     mapping = json.loads(MAPPING.read_text(encoding="utf-8"))
     series_ids = [s.strip() for s in os.getenv("CRICDATA_SERIES_IDS", "").split(",") if s.strip()]
     if len(series_ids) > 2:
-        raise SystemExit("Use at most two series IDs per hourly run to protect the free API quota.")
+        raise SystemExit("Use at most two series IDs per run.")
+    # Never spend requests specifically on already completed matches.
+    unfinished = [f for f in fixtures if f["status"] != "completed"
+                  and previous.get(f["match_id"], {}).get("status") != "completed"]
+    if not unfinished:
+        print("All scheduled matches are complete.")
+        return
+    matches = []
+    updates = previous
+    unmatched = []
+    today = datetime.now(timezone.utc).date()
+    # Prioritize known, recently active Tests so a final result is not missed
+    # merely because it has disappeared from currentMatches.
+    active = []
+    for f in unfinished:
+        saved = previous.get(f["match_id"], {})
+        pid = saved.get("provider_match_id") or mapping.get(f["match_id"])
+        if not pid:
+            continue
+        try:
+            delta = (date.fromisoformat(saved.get("start_date", f["start_date"])) - today).days
+        except (ValueError, TypeError):
+            continue
+        if -14 <= delta <= 1 or saved.get("status") == "live":
+            active.append((saved.get("status") != "live", abs(delta), f["match_id"], pid))
     try:
-        matches = fetch_matches(key, series_ids)
-        if not series_ids and (args.discover_series or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or datetime.now(timezone.utc).hour in (0, 8, 16)):
-            try:
-                matches.extend(discover_active_series(key, fixtures))
-            except RuntimeError as exc:
-                print(f"Optional series lookup failed: {exc}")
+        for _, _, mid, pid in sorted(active)[:2]:
+            detail = request(key, "match_info", id=pid).get("data")
+            if isinstance(detail, dict):
+                matches.append(detail)
+        # During discovery hours reserve two calls for series search/detail.
+        discover = not series_ids and (args.discover_series or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or datetime.now(timezone.utc).hour in (0, 8, 16))
+        if discover and REQUEST_COUNT <= REQUEST_LIMIT-2:
+            matches.extend(discover_active_series(key, unfinished))
+        # Explicit series configuration is optional; all lookups are bounded.
+        for sid in series_ids:
+            if REQUEST_COUNT >= REQUEST_LIMIT:
+                break
+            data = request(key, "series_info", id=sid).get("data") or {}
+            batch = data.get("matchList")
+            if isinstance(batch, list):
+                matches.extend(batch)
+        offset = 0
+        for _ in range(2):
+            if REQUEST_COUNT >= REQUEST_LIMIT:
+                break
+            payload = request(key, "currentMatches", offset=offset)
+            batch = payload.get("data")
+            if not isinstance(batch, list):
+                raise RuntimeError("Unexpected CricketData response.")
+            matches.extend(batch)
+            offset += len(batch)
+            total = (payload.get("info") or {}).get("totalRows")
+            if not batch or (isinstance(total, int) and offset >= total) or (total is None and len(batch) < 25):
+                break
     except RuntimeError as exc:
-        raise SystemExit(str(exc)) from None
+        if not matches:
+            raise SystemExit(str(exc)) from None
+        print("Partial sync:", str(exc))
     updates, unmatched = merge_results(fixtures, matches, previous, mapping)
     changed = sum(previous.get(k) != v for k, v in updates.items())
+    newly_completed = sum(v.get("status") == "completed" and previous.get(k, {}).get("status") != "completed"
+                          for k, v in updates.items())
     print(json.dumps({"provider_matches": len(matches), "changed": changed,
+                      "newly_completed": newly_completed, "requests": REQUEST_COUNT,
                       "test_matches": sum(isinstance(m, dict) and str(m.get("matchType", "")).lower() == "test" for m in matches),
                       "unmatched_tests": sorted(set(unmatched)), "dry_run": args.dry_run}, indent=2))
     if changed and not args.dry_run:

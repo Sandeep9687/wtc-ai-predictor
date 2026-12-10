@@ -3,25 +3,30 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  push:
+    branches: ['feature/qualification-dashboard']
+    paths:
+      - 'backend/update_results.py'
+      - 'backend/live_results.py'
+      - '.github/workflows/sync-results.yml'
 permissions:
   contents: write
 concurrency:
-  group: wtc-result-sync
+  group: wtc-result-sync-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test updater
-        run: python -m unittest discover -s backend/tests -p 'test_updates.py'
-      - name: Fetch cricket results
+      - run: python -m unittest discover -s backend/tests -p 'test_updates.py'
+      - name: Sync upcoming and live Tests
         env:
           CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
           CRICDATA_SERIES_IDS: ${{ vars.CRICDATA_SERIES_IDS }}
@@ -32,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update WTC match results"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "Update WTC schedule and results"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -10,6 +10,9 @@ from pydantic import BaseModel, Field
 
 from backend.live_results import load_updates, overlay_results
 from backend.match_insights import add_insights, load_history
+from backend.home_advantage import adjust_fixture_probabilities
+from backend.qualification import pct_ranges, explore, eligible_picks
+from backend.wtc_engine import WTC_TEAMS
 from backend.wtc_engine import (
     Fixture,
     compute_standings,
@@ -55,6 +58,8 @@ def load_fixtures_from_disk() -> Tuple[List[Fixture], List[Dict[str, Any]]]:
         raw_fixtures = json.load(f)
 
     sanitized_fixtures = overlay_results(clean_nan_values(raw_fixtures), load_updates())
+    # One shared adjustment for the UI, auto-predict, simulations and match impact.
+    adjust_fixture_probabilities(sanitized_fixtures)
 
     fixture_objects = []
     for item in sanitized_fixtures:
@@ -128,6 +133,7 @@ def get_wtc_state():
     return {
         "standings": standings_payload,
         "fixtures": add_insights(raw_list, load_history()),
+        "pct_ranges": pct_ranges(fixtures),
     }
 
 
@@ -177,6 +183,7 @@ def simulate_scenarios(req: SimulateRequest):
     return {
         "standings": standings_payload,
         "user_picks_applied": len(req.user_picks),
+        "pct_ranges": pct_ranges(fixtures, req.user_picks),
     }
 
 
@@ -192,3 +199,28 @@ def get_match_leverage(match_id: str):
 
     leverage_data = compute_match_leverage(fixtures, target_match_id=match_id)
     return {"match_id": match_id, "leverage": leverage_data}
+
+class ScenarioRequest(BaseModel):
+    user_picks: Dict[str, Literal["HOME_WIN", "AWAY_WIN", "DRAW", "TIE"]] = Field(default_factory=dict)
+
+
+@app.post("/api/qualification/{team}", tags=["Predictions"])
+def qualification_path(team: str, req: ScenarioRequest):
+    team = team.upper()
+    if team not in WTC_TEAMS:
+        raise HTTPException(status_code=404, detail="Unknown WTC team.")
+    fixtures, _ = load_fixtures_from_disk()
+    return explore(fixtures, team, req.user_picks)
+
+
+@app.post("/api/leverage/{match_id}", tags=["Predictions"])
+def scenario_leverage(match_id: str, req: ScenarioRequest):
+    fixtures, _ = load_fixtures_from_disk()
+    target = next((f for f in fixtures if f.match_id == match_id), None)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Unknown match.")
+    if target.status == "completed":
+        raise HTTPException(status_code=409, detail="Match already completed.")
+    picks = eligible_picks(fixtures, req.user_picks)
+    picks.pop(match_id, None)
+    return {"match_id": match_id, "leverage": compute_match_leverage(fixtures, match_id, picks)}

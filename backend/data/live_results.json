@@ -1,1 +1,74 @@
-{}
+{
+  "WTC25_ENG_IND_2": {
+    "outcome": "AWAY_WIN",
+    "provider_match_id": "f339af88-470d-4572-b5b0-9008d4f0d22a",
+    "result_description": "India won by 336 runs",
+    "start_date": "2025-07-02",
+    "status": "completed",
+    "venue": "Edgbaston, Birmingham"
+  },
+  "WTC25_ENG_IND_3": {
+    "outcome": "HOME_WIN",
+    "provider_match_id": "47de1200-3be5-4af4-a801-944a0445245e",
+    "result_description": "England won by 22 runs",
+    "start_date": "2025-07-10",
+    "status": "completed",
+    "venue": "Lord's, London"
+  },
+  "WTC25_IND_WI_1": {
+    "outcome": "HOME_WIN",
+    "provider_match_id": "63c92ab5-8506-43c5-b996-1a72264db969",
+    "result_description": "India won by an innings and 140 runs",
+    "start_date": "2025-10-02",
+    "status": "completed",
+    "venue": "Narendra Modi Stadium, Ahmedabad"
+  },
+  "WTC25_NZ_WI_1": {
+    "outcome": "DRAW",
+    "provider_match_id": "6454c2bd-3709-47a6-81ca-9091f97cc9de",
+    "result_description": "Match drawn",
+    "start_date": "2025-12-02",
+    "status": "completed",
+    "venue": "Hagley Oval, Christchurch"
+  },
+  "WTC25_PAK_SA_1": {
+    "outcome": "HOME_WIN",
+    "provider_match_id": "192a323e-5bce-4bbf-afcf-4c86e486b164",
+    "result_description": "Day 4: 2nd Session - South Africa need 94 runs",
+    "start_date": "2025-10-12",
+    "status": "completed",
+    "venue": "Gaddafi Stadium, Lahore"
+  },
+  "WTC25_PAK_SA_2": {
+    "outcome": "AWAY_WIN",
+    "provider_match_id": "e35f8bd6-36f8-4cf4-b736-6a74fa5cf34c",
+    "result_description": "South Africa won by 8 wkts",
+    "start_date": "2025-10-20",
+    "status": "completed",
+    "venue": "Rawalpindi Cricket Stadium, Rawalpindi"
+  },
+  "WTC25_SL_BAN_1": {
+    "outcome": "DRAW",
+    "provider_match_id": "e4b9a5ae-f690-4df6-b70c-93ec5441684a",
+    "result_description": "Match drawn",
+    "start_date": "2025-06-17",
+    "status": "completed",
+    "venue": "Galle International Stadium, Galle"
+  },
+  "WTC25_WI_AUS_2": {
+    "outcome": "AWAY_WIN",
+    "provider_match_id": "e80592f5-2dc3-40fc-80f9-cc58d193bae8",
+    "result_description": "Australia won by 133 runs",
+    "start_date": "2025-07-03",
+    "status": "completed",
+    "venue": "National Cricket Stadium, St George's, Grenada"
+  },
+  "WTC25_WI_AUS_3": {
+    "outcome": "AWAY_WIN",
+    "provider_match_id": "0561cc26-b966-42b4-951c-94ab581d0643",
+    "result_description": "Australia won by 176 runs",
+    "start_date": "2025-07-12",
+    "status": "completed",
+    "venue": "Sabina Park, Kingston"
+  }
+}

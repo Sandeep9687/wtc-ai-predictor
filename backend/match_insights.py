@@ -118,8 +118,6 @@ def add_insights(fixtures, history):
                         record, scope = summary(at_ground), "Recorded WTC fixtures only"
             teams.append(dict(code=code, recent=recent, form=summary([r["result"] for r in recent]),
                               ground=record, ground_scope=scope))
-        pair = {f["home_team"], f["away_team"]}
-        h2h = [result_for(m, f["home_team"]) for m in completed if {m["home_team"], m["away_team"]} == pair]
         f["match_insights"] = dict(teams=teams, venue=f["venue"] if venue else None,
-                                   archive_as_of=history.get("as_of"), head_to_head=summary(h2h))
+                                   archive_as_of=history.get("as_of"))
     return fixtures

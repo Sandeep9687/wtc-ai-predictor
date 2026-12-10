@@ -38,7 +38,9 @@ def load_updates():
 def overlay_results(fixtures, updates):
     for fixture in fixtures:
         update = updates.get(fixture["match_id"])
-        if fixture.get("status") == "completed" or not isinstance(update, dict):
+        if not isinstance(update, dict):
+            continue
+        if fixture.get("status") == "completed" and (update.get("status") != "completed" or update.get("outcome") != fixture.get("outcome")):
             continue
         status = update.get("status")
         outcome = update.get("outcome")
@@ -46,11 +48,11 @@ def overlay_results(fixtures, updates):
             fixture.update(status=status, outcome=outcome)
             # Preserve the original model predictions; display actual result instead.
             fixture["insights"] = ["Match completed: " + outcome.replace("_", " ")]
-        elif status == "live" and outcome is None:
-            fixture["status"] = "live"
+        elif status in ("live", "upcoming") and outcome is None:
+            fixture["status"] = status
         else:
             continue
-        for field in ("start_date", "result_description", "score", "provider_match_id"):
+        for field in ("start_date", "result_description", "provider_match_id", "venue"):
             if field in update:
                 fixture[field] = update[field]
     return fixtures
