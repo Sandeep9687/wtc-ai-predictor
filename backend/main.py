@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from backend.live_results import load_updates, overlay_results
 from backend.match_insights import add_insights, load_history
+from backend.home_advantage import adjust_fixture_probabilities
 from backend.qualification import pct_ranges, explore, eligible_picks
 from backend.wtc_engine import WTC_TEAMS
 from backend.wtc_engine import (
@@ -57,6 +58,8 @@ def load_fixtures_from_disk() -> Tuple[List[Fixture], List[Dict[str, Any]]]:
         raw_fixtures = json.load(f)
 
     sanitized_fixtures = overlay_results(clean_nan_values(raw_fixtures), load_updates())
+    # One shared adjustment for the UI, auto-predict, simulations and match impact.
+    adjust_fixture_probabilities(sanitized_fixtures)
 
     fixture_objects = []
     for item in sanitized_fixtures:

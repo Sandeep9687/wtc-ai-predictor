@@ -6,3 +6,8 @@ body {
   background-color: #f8fafc;
   color: #0f172a;
 }
+
+@media (min-width: 1024px) {
+  .lg\:scrollbar-stable { scrollbar-gutter: stable; }
+  [aria-label="Standings and qualification analytics"] > * { flex-shrink: 0; }
+}

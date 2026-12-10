@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Sparkles, BrainCircuit, ChevronDown, ChevronUp, RotateCcw, Share2 } from "lucide-react";
-import { FLAGS, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
+import { TeamFlag, TeamName, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
 
 interface Standing {
   rank: number;
@@ -43,6 +43,7 @@ interface Fixture {
   prob_home_win: number;
   prob_draw: number;
   prob_away_win: number;
+  home_advantage_pp?: number;
   insights?: string[];
   match_insights?: MatchInsight;
 }
@@ -227,9 +228,9 @@ export default function WtcPredictorPage() {
   };
 
   return (
-    <div className="max-w-[1300px] mx-auto px-4 py-8 bg-slate-50 min-h-screen">
+    <div className="max-w-[1300px] mx-auto px-4 py-5 lg:py-4 bg-slate-50 min-h-screen lg:min-h-0 lg:h-dvh lg:flex lg:flex-col lg:overflow-hidden">
       
-      <header className="flex justify-between items-end mb-8 border-b border-slate-200 pb-4">
+      <header className="flex justify-between items-end mb-5 border-b border-slate-200 pb-4 shrink-0">
         <div>
           <h1 className="text-3xl font-extrabold text-[#1a237e] tracking-tight">WTC 2025–2027 Predictor</h1>
           <p className="text-xs text-slate-500">{lastRefresh ? "Last checked: " + lastRefresh : "Loading standings…"} · Results synced hourly</p>
@@ -237,7 +238,7 @@ export default function WtcPredictorPage() {
         </div>
       </header>
 
-      <section className="mb-6 bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+      <section className="mb-4 bg-white border border-slate-200 rounded-lg p-4 shadow-sm shrink-0">
         <div className="flex flex-wrap gap-2 items-center">
           <button disabled={!pending.some(f=>!userPicks[f.match_id])} onClick={autoPredict} className="flex gap-1 items-center rounded bg-[#1a237e] text-white px-3 py-2 text-xs font-bold disabled:opacity-40"><Sparkles className="w-4 h-4"/> AI Auto Predict</button>
           <button onClick={reset} className="flex gap-1 items-center rounded border px-3 py-2 text-xs font-semibold"><RotateCcw className="w-4 h-4"/> Reset All</button>
@@ -248,12 +249,12 @@ export default function WtcPredictorPage() {
         {shareMessage&&<p role="status" className="text-xs mt-2">{shareMessage}</p>}
         {shareLink&&<input aria-label="Scenario link" readOnly value={shareLink} onFocus={e=>e.target.select()} className="border rounded p-2 text-xs w-full mt-1"/>}
       </section>
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-stretch lg:flex-1 lg:min-h-0">
         
         {/* Left Column: Match List */}
-        <div className="w-full lg:flex-[3] min-w-0 flex flex-col gap-6">
-          <div className="bg-white border rounded-lg p-3 flex flex-wrap gap-2 items-center text-xs">
-            <label>Team <select value={teamFilter} onChange={e=>setTeamFilter(e.target.value)} className="border rounded p-2 ml-1"><option value="ALL">All teams</option>{Object.entries(NAMES).map(([c,n])=><option key={c} value={c}>{FLAGS[c]} {n}</option>)}</select></label>
+        <div role="region" aria-label="Match schedule" tabIndex={0} className="w-full lg:flex-[3] min-w-0 flex flex-col gap-6 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500">
+          <div className="bg-white border rounded-lg p-3 flex flex-wrap gap-2 items-center text-xs shrink-0 lg:sticky lg:top-0 lg:z-10">
+            <label>Team <select value={teamFilter} onChange={e=>setTeamFilter(e.target.value)} className="border rounded p-2 ml-1"><option value="ALL">All teams</option>{Object.entries(NAMES).map(([c,n])=><option key={c} value={c}>{n}</option>)}</select></label>
             <label>Status <select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="border rounded p-2 ml-1"><option value="all">All matches</option><option value="remaining">Remaining</option><option value="completed">Completed</option><option value="live">Live</option></select></label>
             <span className="text-slate-500">{visibleFixtures.length} matches</span>
           </div>
@@ -263,10 +264,10 @@ export default function WtcPredictorPage() {
             const currentPick = userPicks[f.match_id];
 
             return (
-              <div key={f.match_id} className="bg-white border-b border-slate-200 py-4 shadow-sm rounded-lg">
+              <div key={f.match_id} className="bg-white border-b border-slate-200 py-4 shadow-sm rounded-lg shrink-0">
                 
                 <div className="text-center mb-3">
-                  <h3 className="font-bold text-lg text-slate-800">{FLAGS[f.home_team]} {f.home_team} vs {f.away_team} {FLAGS[f.away_team]}</h3>
+                  <h3 className="font-bold text-lg text-slate-800"><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
                   <p className="text-xs text-slate-500">{f.start_date} · {f.venue}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
                   {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
@@ -314,13 +315,13 @@ export default function WtcPredictorPage() {
                 {!isCompleted && expandedInsights[f.match_id] && (
                   <div className="max-w-[90%] md:max-w-lg mx-auto mt-2 bg-slate-50 border border-slate-200 p-3 rounded text-xs text-slate-600">
                     <InsightsPanel f={f}/>
-                    <h4 className="font-bold mt-3 border-t pt-2">Existing model estimate</h4>
+                    <h4 className="font-bold mt-3 border-t pt-2">Adjusted model estimate</h4>
                     <div className="flex justify-between font-mono my-2 text-slate-500">
                       <span>{f.home_team}: {Math.round(f.prob_home_win*100)}%</span>
                       <span>Draw: {Math.round(f.prob_draw*100)}%</span>
                       <span>{f.away_team}: {Math.round(f.prob_away_win*100)}%</span>
                     </div>
-                    <p className="text-[10px] text-slate-500">Precomputed model probabilities, separate from historical statistics.</p>
+                    <p className="text-[10px] text-slate-500">{(f.home_advantage_pp || 0) > 0 ? "Home advantage: +" + f.home_advantage_pp + " percentage points to " + NAMES[f.home_team] + " win probability, taken from away-win probability. " : ""}Precomputed model with a configurable home-bonus heuristic; not independently calibrated.</p>
                     <MatchImpact matchId={f.match_id} picks={userPicks} version={version} home={f.home_team} away={f.away_team}/>
                   </div>
                 )}
@@ -330,8 +331,8 @@ export default function WtcPredictorPage() {
         </div>
 
         {/* Right Column: Sticky Table */}
-        <div className="w-full lg:flex-[2] min-w-0 flex flex-col gap-4">
-          <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden">
+        <div role="region" aria-label="Standings and qualification analytics" tabIndex={0} className="w-full lg:flex-[2] min-w-0 flex flex-col gap-4 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden shrink-0">
             <div className="p-4 border-b border-slate-200">
               <h2 className="font-extrabold text-[22px] text-[#1a237e] uppercase tracking-tight">WTC Standings Table</h2>
               <p className="text-[11px] text-slate-500 mt-1">
@@ -357,7 +358,7 @@ export default function WtcPredictorPage() {
                   <tr key={team.code} className="hover:bg-slate-50">
                     <td className="py-3.5 px-3 font-bold text-slate-800 text-center">{team.rank}</td>
                     <td className="py-3.5 px-0 text-center">{renderRankMovement(team)}</td>
-                    <td className="py-3.5 px-2 font-bold text-[#1a237e] uppercase">{FLAGS[team.code]} {team.name}</td>
+                    <td className="py-3.5 px-2 font-bold text-[#1a237e]"><TeamName code={team.code} name={team.name}/></td>
                     <td className="py-3.5 px-3 text-center font-extrabold text-[#1a237e] text-[15px]">{team.pct.toFixed(2)}</td>
                     <td className="py-3.5 px-2 text-center font-bold text-[#1a237e]">{team.matches}</td>
                     <td className="py-3.5 px-2 text-center font-bold text-[#1a237e]">{team.wins}</td>
