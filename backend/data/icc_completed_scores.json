@@ -359,5 +359,59 @@
         "declared": false
       }
     ]
+  },
+  "WTC25_SL_BAN_2": {
+    "home_team": "SL",
+    "away_team": "BAN",
+    "start_date": "2025-06-25",
+    "venue": "Sinhalese Sports Club, Colombo",
+    "outcome": "HOME_WIN",
+    "result_description": "Sri Lanka won by an innings and 78 runs",
+    "source_url": "https://www.icc-cricket.com/news/icc-men-s-player-of-the-month-nominees-for-june-revealed?appview=true",
+    "source_note": "Innings totals derived from ICC report: 247 first innings, 211-run lead, innings-and-78-run victory. Home wickets not specified in report.",
+    "innings": [
+      {
+        "team": "SL",
+        "runs": 458,
+        "wickets": null
+      },
+      {
+        "team": "BAN",
+        "runs": 247,
+        "wickets": 10
+      },
+      {
+        "team": "BAN",
+        "runs": 133,
+        "wickets": 10
+      }
+    ]
+  },
+  "WTC25_ENG_IND_4": {
+    "home_team": "ENG",
+    "away_team": "IND",
+    "start_date": "2025-07-23",
+    "venue": "Old Trafford, Manchester",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/news/resolute-india-battle-out-a-draw-in-manchester",
+    "source_note": "First innings totals also corroborated by ICC series report https://www.icc-cricket.com/news/pacers-lead-the-charge-as-india-seal-a-thriller-at-the-oval.",
+    "innings": [
+      {
+        "team": "ENG",
+        "runs": 669,
+        "wickets": null
+      },
+      {
+        "team": "IND",
+        "runs": 358,
+        "wickets": 10
+      },
+      {
+        "team": "IND",
+        "runs": 425,
+        "wickets": 4
+      }
+    ]
   }
 }

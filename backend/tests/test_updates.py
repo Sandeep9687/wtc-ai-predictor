@@ -17,6 +17,17 @@ class UpdateTests(unittest.TestCase):
             updates, _ = merge_results([F], [{**M, "status": status}], {}, {})
             self.assertEqual(updates[F["match_id"]]["outcome"], outcome)
 
+    def test_future_fixture_metadata(self):
+        from datetime import date, timedelta
+        start = (date.today() + timedelta(days=5)).isoformat()
+        f = {**F, "start_date": start}
+        m = {**M, "date": start, "matchStarted": False, "matchEnded": False, "status": "Match not started", "venue": "New venue"}
+        updates, _ = merge_results([f], [m], {}, {})
+        row = overlay_results([dict(f)], updates)[0]
+        self.assertEqual(row["status"], "upcoming")
+        self.assertEqual(row["venue"], "New venue")
+        self.assertIsNone(row["outcome"])
+
     def test_live(self):
         updates, _ = merge_results([F], [{**M, "matchEnded": False, "status": "Day 2"}], {}, {})
         self.assertEqual(updates[F["match_id"]]["status"], "live")

@@ -15,6 +15,8 @@ def enrich_icc_scores(fixtures, records=None):
         r = records.get(f["match_id"])
         if r and all(r.get(k) == f.get(k) for k in ("home_team", "away_team", "outcome")):
             f["scorecard"] = {**r, "city": None}
+            f["start_date"] = r["start_date"]
+            f["venue"] = r["venue"]
             f["score_source"] = "ICC"
             f["score_source_url"] = r["source_url"]
         elif f.get("score"):
