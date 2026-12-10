@@ -88,7 +88,10 @@ def parse_result(match, fixture):
     start = str(match.get("date") or match.get("dateTimeGMT"))[:10]
     try:
         if date.fromisoformat(start) > datetime.now(timezone.utc).date():
-            return None
+            metadata = {"provider_match_id": match["id"], "start_date": start}
+            if isinstance(match.get("venue"), str) and match["venue"].strip():
+                metadata["venue"] = match["venue"].strip()
+            return {"status": "upcoming", "outcome": None, **metadata}
     except ValueError:
         return None
     status = str(match.get("statusText") or match.get("status") or "").strip().rstrip(".")
@@ -116,6 +119,8 @@ def parse_result(match, fixture):
         return {"status": "completed", "outcome": result, **metadata}
     if match.get("matchStarted") is True and match.get("matchEnded") is False:
         return {"status": "live", "outcome": None, **metadata}
+    if match.get("matchStarted") is False and match.get("matchEnded") is not True:
+        return {"status": "upcoming", "outcome": None, **metadata}
     return None
 
 
@@ -183,6 +188,8 @@ def merge_results(fixtures, matches, previous, explicit_mapping):
         update = parse_result(match, fixture)
         if not update:
             continue
+        if previous.get(mid, {}).get("status") == "live" and update["status"] == "upcoming":
+            continue
         locked = fixture.get("outcome") if fixture["status"] == "completed" else previous.get(mid, {}).get("outcome") if previous.get(mid, {}).get("status") == "completed" else None
         if locked:
             if update["status"] != "completed":
@@ -197,7 +204,7 @@ def merge_results(fixtures, matches, previous, explicit_mapping):
         completed = [c for c in candidates if c["status"] == "completed"]
         if len({c["outcome"] for c in completed}) > 1:
             continue
-        pool = completed or candidates
+        pool = completed or [c for c in candidates if c["status"] == "live"] or candidates
         update = max(pool, key=lambda c: len(c.get("score") or []))
         if any(k != mid and v.get("provider_match_id") == update["provider_match_id"]
                for k, v in updates.items()):
@@ -439,6 +446,29 @@ def main():
     except RuntimeError as exc:
         raise SystemExit(str(exc)) from None
     updates, unmatched = merge_results(fixtures, matches, previous, mapping)
+    if not args.backfill:
+        today = datetime.now(timezone.utc).date()
+        for f in fixtures:
+            if f["status"] == "completed":
+                continue
+            saved = updates.get(f["match_id"], {})
+            pid = saved.get("provider_match_id") or mapping.get(f["match_id"])
+            if not pid or (saved.get("status") == "completed" and has_scores(saved, f)):
+                continue
+            try:
+                delta = (date.fromisoformat(saved.get("start_date", f["start_date"])) - today).days
+            except (ValueError, TypeError):
+                continue
+            if not -10 <= delta <= 1 or REQUEST_COUNT >= REQUEST_LIMIT:
+                continue
+            try:
+                detail = request(key, "match_info", id=pid).get("data")
+                if isinstance(detail, dict):
+                    updates, extra = merge_results(fixtures, [detail], updates, mapping)
+                    unmatched.extend(extra)
+            except RuntimeError as exc:
+                print("Recent match detail:", f["match_id"], str(exc))
+                break
     if args.backfill:
         more, cursor = backfill(key, fixtures, updates, mapping, cursor=cursor)
         matches.extend(more)

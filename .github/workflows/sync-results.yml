@@ -3,11 +3,6 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-    inputs:
-      backfill:
-        description: 'Backfill older completed scores (up to 30 requests)'
-        type: boolean
-        default: false
 permissions:
   contents: write
 concurrency:
@@ -16,7 +11,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,28 +19,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test updater
-        run: python -m unittest discover -s backend/tests -p 'test_updates.py'
-      - name: Fetch cricket results
+      - run: python -m unittest discover -s backend/tests -p 'test_updates.py'
+      - name: Sync upcoming and live Tests
         env:
           CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
           CRICDATA_SERIES_IDS: ${{ vars.CRICDATA_SERIES_IDS }}
-          BACKFILL: ${{ inputs.backfill }}
-        run: |
-          if [ "$BACKFILL" = "true" ]; then
-            python -m backend.update_results --backfill --max-requests 30
-          else
-            python -m backend.update_results
-            if [ "$(date -u +%H)" = "02" ]; then
-              python -m backend.update_results --backfill --max-requests 12
-            fi
-          fi
+        run: python -m backend.update_results
       - name: Persist changed results
         run: |
-          git add backend/data/live_results.json backend/data/score_backfill_state.json
+          git add backend/data/live_results.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update WTC match results and scores"
+          git commit -m "Update WTC live and final scores"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

@@ -7,7 +7,6 @@ from datetime import datetime
 from pathlib import Path
 from threading import Lock
 from urllib.request import urlopen
-from backend.match_archive import head_to_head
 
 HISTORY = Path(__file__).resolve().parent / "data/test_ground_records.json"
 SOURCE = "https://cricsheet.org/downloads/"
@@ -94,7 +93,7 @@ def sort_key(f):
     return dt, int(suffix) if suffix.isdigit() else 0
 
 
-def add_insights(fixtures, history, archive=None):
+def add_insights(fixtures, history):
     completed = sorted([f for f in fixtures if f.get("status") == "completed" and f.get("outcome") in VALID],
                        key=sort_key, reverse=True)
     for f in fixtures:
@@ -119,9 +118,6 @@ def add_insights(fixtures, history, archive=None):
                         record, scope = summary(at_ground), "Recorded WTC fixtures only"
             teams.append(dict(code=code, recent=recent, form=summary([r["result"] for r in recent]),
                               ground=record, ground_scope=scope))
-        pair = {f["home_team"], f["away_team"]}
-        h2h = [result_for(m, f["home_team"]) for m in completed if {m["home_team"], m["away_team"]} == pair]
         f["match_insights"] = dict(teams=teams, venue=f["venue"] if venue else None,
-                                   archive_as_of=history.get("as_of"), head_to_head=summary(h2h),
-                                   historical_head_to_head=head_to_head(f, archive or {}))
+                                   archive_as_of=history.get("as_of"))
     return fixtures

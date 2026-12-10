@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from backend.live_results import load_updates, overlay_results
 from backend.match_insights import add_insights, load_history
 from backend.home_advantage import adjust_fixture_probabilities
-from backend.match_archive import load_archive, enrich_completed
+from backend.icc_scores import enrich_icc_scores
 from backend.qualification import pct_ranges, explore, eligible_picks
 from backend.wtc_engine import WTC_TEAMS
 from backend.wtc_engine import (
@@ -131,11 +131,10 @@ def get_wtc_state():
             }
         )
 
-    archive = load_archive()
-    enrich_completed(raw_list, archive)
+    enrich_icc_scores(raw_list)
     return {
         "standings": standings_payload,
-        "fixtures": add_insights(raw_list, load_history(), archive),
+        "fixtures": add_insights(raw_list, load_history()),
         "pct_ranges": pct_ranges(fixtures),
     }
 

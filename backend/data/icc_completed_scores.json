@@ -1,0 +1,363 @@
+{
+  "WTC25_SL_BAN_1": {
+    "home_team": "SL",
+    "away_team": "BAN",
+    "start_date": "2025-06-17",
+    "venue": "Galle International Stadium, Galle",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/matches/260596/sri-lanka-vs-bangladesh",
+    "innings": [
+      {
+        "team": "SL",
+        "runs": 485,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "SL",
+        "runs": 72,
+        "wickets": 4,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 495,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 285,
+        "wickets": 6,
+        "declared": true
+      }
+    ]
+  },
+  "WTC26_SA_AUS_1": {
+    "home_team": "SA",
+    "away_team": "AUS",
+    "start_date": "2026-10-09",
+    "venue": "Kingsmead, Durban",
+    "outcome": "AWAY_WIN",
+    "result_description": "Australia won by 214 runs",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/269790/south-africa-vs-australia",
+    "innings": [
+      {
+        "team": "SA",
+        "runs": 284,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "SA",
+        "runs": 206,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "AUS",
+        "runs": 390,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "AUS",
+        "runs": 314,
+        "wickets": 6,
+        "declared": true
+      }
+    ]
+  },
+  "WTC26_SA_AUS_2": {
+    "home_team": "SA",
+    "away_team": "AUS",
+    "start_date": "2026-10-18",
+    "venue": "St George's Park, Gqeberha",
+    "outcome": "HOME_WIN",
+    "result_description": "South Africa won by an innings and 31 runs",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/269791/south-africa-vs-australia",
+    "innings": [
+      {
+        "team": "SA",
+        "runs": 425,
+        "wickets": 9,
+        "declared": true
+      },
+      {
+        "team": "AUS",
+        "runs": 99,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "AUS",
+        "runs": 295,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_SA_AUS_3": {
+    "home_team": "SA",
+    "away_team": "AUS",
+    "start_date": "2026-10-27",
+    "venue": "Newlands, Cape Town",
+    "outcome": "HOME_WIN",
+    "result_description": "South Africa won by 176 runs",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/269792/south-africa-vs-australia",
+    "innings": [
+      {
+        "team": "SA",
+        "runs": 329,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "SA",
+        "runs": 387,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "AUS",
+        "runs": 429,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "AUS",
+        "runs": 111,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_BAN_WI_2": {
+    "home_team": "BAN",
+    "away_team": "WI",
+    "start_date": "2026-11-05",
+    "venue": "Sylhet International Cricket Stadium, Sylhet",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/274666/bangladesh-vs-west-indies",
+    "innings": [
+      {
+        "team": "BAN",
+        "runs": 386,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 184,
+        "wickets": 4,
+        "declared": false
+      },
+      {
+        "team": "WI",
+        "runs": 356,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "WI",
+        "runs": 398,
+        "wickets": 6,
+        "declared": true
+      }
+    ]
+  },
+  "WTC26_PAK_SL_1": {
+    "home_team": "PAK",
+    "away_team": "SL",
+    "start_date": "2026-11-09",
+    "venue": "Rawalpindi Cricket Stadium, Rawalpindi",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/274140/pakistan-vs-sri-lanka",
+    "innings": [
+      {
+        "team": "PAK",
+        "runs": 434,
+        "wickets": 9,
+        "declared": true
+      },
+      {
+        "team": "PAK",
+        "runs": 284,
+        "wickets": 8,
+        "declared": false
+      },
+      {
+        "team": "SL",
+        "runs": 446,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_PAK_SL_2": {
+    "home_team": "PAK",
+    "away_team": "SL",
+    "start_date": "2026-11-17",
+    "venue": "Rawalpindi Cricket Stadium, Rawalpindi",
+    "outcome": "HOME_WIN",
+    "result_description": "Pakistan won by 8 wickets",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/274141/pakistan-vs-sri-lanka",
+    "innings": [
+      {
+        "team": "PAK",
+        "runs": 325,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "PAK",
+        "runs": 90,
+        "wickets": 2,
+        "declared": false
+      },
+      {
+        "team": "SL",
+        "runs": 98,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "SL",
+        "runs": 316,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_SA_BAN_1": {
+    "home_team": "SA",
+    "away_team": "BAN",
+    "start_date": "2026-11-15",
+    "venue": "The Wanderers Stadium, Johannesburg",
+    "outcome": "HOME_WIN",
+    "result_description": "South Africa won by 9 wickets",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/269796/south-africa-vs-bangladesh",
+    "innings": [
+      {
+        "team": "SA",
+        "runs": 557,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "SA",
+        "runs": 12,
+        "wickets": 1,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 400,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 168,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_SA_BAN_2": {
+    "home_team": "SA",
+    "away_team": "BAN",
+    "start_date": "2026-11-23",
+    "venue": "SuperSport Park, Centurion",
+    "outcome": "HOME_WIN",
+    "result_description": "South Africa won by an innings and 219 runs",
+    "source_url": "https://www.icc-cricket.com/news/mulder-s-seven-for-seals-dominant-wtc27-win-for-south-africa",
+    "innings": [
+      {
+        "team": "SA",
+        "runs": 494,
+        "wickets": 7,
+        "declared": true
+      },
+      {
+        "team": "BAN",
+        "runs": 91,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "BAN",
+        "runs": 184,
+        "wickets": 10,
+        "declared": false
+      }
+    ]
+  },
+  "WTC26_NZ_IND_1": {
+    "home_team": "NZ",
+    "away_team": "IND",
+    "start_date": "2026-11-19",
+    "venue": "Cello Basin Reserve, Wellington",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/271656/new-zealand-vs-india",
+    "innings": [
+      {
+        "team": "NZ",
+        "runs": 368,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "NZ",
+        "runs": 239,
+        "wickets": 5,
+        "declared": false
+      },
+      {
+        "team": "IND",
+        "runs": 720,
+        "wickets": 9,
+        "declared": true
+      }
+    ]
+  },
+  "WTC26_NZ_IND_2": {
+    "home_team": "NZ",
+    "away_team": "IND",
+    "start_date": "2026-11-27",
+    "venue": "Hagley Oval, Christchurch",
+    "outcome": "DRAW",
+    "result_description": "Match drawn",
+    "source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/matches/271657/new-zealand-vs-india",
+    "innings": [
+      {
+        "team": "NZ",
+        "runs": 356,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "NZ",
+        "runs": 307,
+        "wickets": 5,
+        "declared": true
+      },
+      {
+        "team": "IND",
+        "runs": 246,
+        "wickets": 10,
+        "declared": false
+      },
+      {
+        "team": "IND",
+        "runs": 150,
+        "wickets": 1,
+        "declared": false
+      }
+    ]
+  }
+}

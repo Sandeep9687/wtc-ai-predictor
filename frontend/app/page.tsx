@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, BrainCircuit, ChevronDown, ChevronUp, RotateCcw, Share2 } from "lucide-react";
 import { TeamFlag, TeamName, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
-import { ArchiveMatch, History, Innings, HistoricalHeadToHead, TeamScore, formatDate } from "./match-history";
+import { Innings, TeamScore, formatDate } from "./match-history";
 
 interface Standing {
   rank: number;
@@ -25,8 +25,6 @@ interface MatchRecord {
 interface MatchInsight {
   venue: string | null;
   archive_as_of: string | null;
-  head_to_head: MatchRecord;
-  historical_head_to_head?: History;
   teams: { code: string; recent: { result: "W" | "L" | "D" | "T"; date: string; opponent: string }[];
     form: MatchRecord; ground: MatchRecord | null; ground_scope: string | null }[];
 }
@@ -40,7 +38,9 @@ interface Fixture {
   start_date: string;
   status: "completed" | "upcoming" | "live";
   result_description?: string;
-  scorecard?: ArchiveMatch;
+  scorecard?: {start_date:string;venue:string;city?:string|null;result_description:string;innings:Innings[]};
+  score_source?: string;
+  score_source_url?: string;
   scorecard_note?: string;
   score?: { inning?: string; r?: number; w?: number; o?: number }[];
   outcome: string | null;
@@ -79,7 +79,7 @@ function fixtureInnings(f:Fixture):Innings[]{
     const code=[f.home_team,f.away_team].find(c=>name===NAMES[c].toLowerCase()||name.startsWith(NAMES[c].toLowerCase()+" ")||name.startsWith(c.toLowerCase()+" "));
     return code&&typeof s.r==="number"&&typeof s.w==="number"?[{team:code,runs:s.r,wickets:s.w}]:[];
   });
-  return provider.length >= (f.scorecard?.innings.length || 0) ? provider : f.scorecard!.innings;
+  return f.scorecard?.innings.length ? f.scorecard.innings : provider;
 }
 
 function InsightsPanel({ f }: { f: Fixture }) {
@@ -112,7 +112,6 @@ function InsightsPanel({ f }: { f: Fixture }) {
       </div>}
       {info.venue && <p className="mt-1 text-[10px] text-slate-500">{info.archive_as_of ? <>Historical sample through {info.archive_as_of} · <a href="https://cricsheet.org/downloads/" target="_blank" rel="noreferrer" className="underline">Cricsheet (ODC-BY)</a>. Not all-time coverage.</> : "Historical archive not yet imported; available WTC records only."}</p>}
     </div>
-    <HistoricalHeadToHead history={info.historical_head_to_head} home={f.home_team} away={f.away_team}/>
     <p className="text-[10px] text-slate-500">W = win, L = loss, D = draw, T = tie. Records are descriptive, not guarantees.</p>
   </div>;
 }
@@ -296,7 +295,7 @@ export default function WtcPredictorPage() {
                     className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
                   >
                     <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.home_team]}</span>
-                    {isCompleted && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.home_team}/></span>}
+                    {isCompleted && innings.some(i=>i.team===f.home_team) && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.home_team}/></span>}
                   </button>
 
                   <button 
@@ -316,12 +315,13 @@ export default function WtcPredictorPage() {
                     className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
                   >
                     <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.away_team]}</span>
-                    {isCompleted && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.away_team}/></span>}
+                    {isCompleted && innings.some(i=>i.team===f.away_team) && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.away_team}/></span>}
                   </button>
                 </div>
 
                 <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
-                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}</span>
+                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}{isCompleted && f.score_source && " · "+f.score_source}</span>
+                  {isCompleted && f.score_source_url && <a href={f.score_source_url} target="_blank" rel="noreferrer" className="text-xs text-indigo-700 underline">{f.score_source==="ICC"?"ICC scorecard":innings.length?"ICC results":"Find scorecard on ICC"}</a>}
                   {!isCompleted && (
                     <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
                       <BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
