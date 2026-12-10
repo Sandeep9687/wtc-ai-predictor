@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, BrainCircuit, ChevronDown, ChevronUp, RotateCcw, Share2 } from "lucide-react";
 import { TeamFlag, TeamName, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
-import { Innings, TeamScore, formatDate } from "./match-history";
+
 
 interface Standing {
   rank: number;
@@ -38,11 +38,7 @@ interface Fixture {
   start_date: string;
   status: "completed" | "upcoming" | "live";
   result_description?: string;
-  scorecard?: {start_date:string;venue:string;city?:string|null;result_description:string;innings:Innings[]};
-  score_source?: string;
-  score_source_url?: string;
-  scorecard_note?: string;
-  score?: { inning?: string; r?: number; w?: number; o?: number }[];
+
   outcome: string | null;
   prob_home_win: number;
   prob_draw: number;
@@ -73,13 +69,10 @@ function RecordLine({ r }: { r: MatchRecord }) {
   return <span>{r.played} played · {r.wins} W · {r.losses} L · {r.draws} D{r.ties ? " · " + r.ties + " T" : ""}{r.win_pct !== null ? " · " + r.win_pct.toFixed(1) + "% wins" : ""}</span>;
 }
 
-function fixtureInnings(f:Fixture):Innings[]{
-  const provider = (f.score||[]).flatMap(s=>{
-    const name=(s.inning||"").toLowerCase();
-    const code=[f.home_team,f.away_team].find(c=>name===NAMES[c].toLowerCase()||name.startsWith(NAMES[c].toLowerCase()+" ")||name.startsWith(c.toLowerCase()+" "));
-    return code&&typeof s.r==="number"&&typeof s.w==="number"?[{team:code,runs:s.r,wickets:s.w}]:[];
-  });
-  return f.scorecard?.innings.length ? f.scorecard.innings : provider;
+function formatDate(value:string){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return value||"Date unavailable";
+  const d=new Date(value+"T00:00:00Z");
+  return Number.isNaN(d.getTime())?value:d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 }
 
 function InsightsPanel({ f }: { f: Fixture }) {
@@ -271,21 +264,17 @@ export default function WtcPredictorPage() {
           {visibleFixtures.map((f) => {
             const isCompleted = f.status === "completed";
             const currentPick = userPicks[f.match_id];
-            const innings = fixtureInnings(f);
-            const venue = f.scorecard?.venue || f.venue;
-            const city = f.scorecard?.city;
-            const location = city && !venue.toLowerCase().includes(city.toLowerCase()) ? venue+", "+city : venue;
+
 
             return (
               <div key={f.match_id} className="bg-white border-b border-slate-200 py-4 shadow-sm rounded-lg shrink-0">
                 
                 <div className="text-center mb-3">
                   <h3 className="font-bold text-lg text-slate-800"><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
-                  <p className="text-xs text-slate-500">{formatDate(f.scorecard?.start_date || f.start_date)} · {location}</p>
+                  <p className="text-xs text-slate-500">{formatDate(f.start_date)} · {f.venue}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
-                  {(f.scorecard?.result_description || f.result_description) && <p className="text-xs text-slate-600">{f.scorecard?.result_description || f.result_description}</p>}
-                  {f.scorecard_note && <p className="text-[10px] text-slate-500">{f.scorecard_note}</p>}
-                  {!isCompleted && f.score?.map((s, i) => <p key={i} className="text-xs text-slate-600">{s.inning}: {s.r}/{s.w} ({s.o} ov)</p>)}
+                  {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
+
                 </div>
                 
                 <div className="flex min-h-14 mx-auto max-w-[90%] md:max-w-lg rounded overflow-hidden">
@@ -295,7 +284,7 @@ export default function WtcPredictorPage() {
                     className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
                   >
                     <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.home_team]}</span>
-                    {isCompleted && innings.some(i=>i.team===f.home_team) && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.home_team}/></span>}
+
                   </button>
 
                   <button 
@@ -315,13 +304,13 @@ export default function WtcPredictorPage() {
                     className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
                   >
                     <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.away_team]}</span>
-                    {isCompleted && innings.some(i=>i.team===f.away_team) && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.away_team}/></span>}
+
                   </button>
                 </div>
 
                 <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
-                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}{isCompleted && f.score_source && " · "+f.score_source}</span>
-                  {isCompleted && f.score_source_url && <a href={f.score_source_url} target="_blank" rel="noreferrer" className="text-xs text-indigo-700 underline">{f.score_source==="ICC"?"ICC scorecard":innings.length?"ICC results":"Find scorecard on ICC"}</a>}
+                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}</span>
+
                   {!isCompleted && (
                     <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
                       <BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}

@@ -3,32 +3,6 @@
     "outcome": "AWAY_WIN",
     "provider_match_id": "f339af88-470d-4572-b5b0-9008d4f0d22a",
     "result_description": "India won by 336 runs",
-    "score": [
-      {
-        "inning": "India Inning 1",
-        "o": 151,
-        "r": 587,
-        "w": 10
-      },
-      {
-        "inning": "England Inning 1",
-        "o": 89.3,
-        "r": 407,
-        "w": 10
-      },
-      {
-        "inning": "India Inning 2",
-        "o": 83,
-        "r": 427,
-        "w": 6
-      },
-      {
-        "inning": "England Inning 2",
-        "o": 68.1,
-        "r": 271,
-        "w": 10
-      }
-    ],
     "start_date": "2025-07-02",
     "status": "completed",
     "venue": "Edgbaston, Birmingham"
@@ -37,32 +11,6 @@
     "outcome": "HOME_WIN",
     "provider_match_id": "47de1200-3be5-4af4-a801-944a0445245e",
     "result_description": "England won by 22 runs",
-    "score": [
-      {
-        "inning": "England Inning 1",
-        "o": 112.3,
-        "r": 387,
-        "w": 10
-      },
-      {
-        "inning": "India Inning 1",
-        "o": 119.2,
-        "r": 387,
-        "w": 10
-      },
-      {
-        "inning": "England Inning 2",
-        "o": 62.1,
-        "r": 192,
-        "w": 10
-      },
-      {
-        "inning": "India Inning 2",
-        "o": 74.5,
-        "r": 170,
-        "w": 10
-      }
-    ],
     "start_date": "2025-07-10",
     "status": "completed",
     "venue": "Lord's, London"
@@ -71,26 +19,6 @@
     "outcome": "HOME_WIN",
     "provider_match_id": "63c92ab5-8506-43c5-b996-1a72264db969",
     "result_description": "India won by an innings and 140 runs",
-    "score": [
-      {
-        "inning": "West Indies Inning 1",
-        "o": 44.1,
-        "r": 162,
-        "w": 10
-      },
-      {
-        "inning": "India Inning 1",
-        "o": 128,
-        "r": 448,
-        "w": 5
-      },
-      {
-        "inning": "West Indies Inning 2",
-        "o": 45.1,
-        "r": 146,
-        "w": 10
-      }
-    ],
     "start_date": "2025-10-02",
     "status": "completed",
     "venue": "Narendra Modi Stadium, Ahmedabad"
@@ -99,32 +27,6 @@
     "outcome": "DRAW",
     "provider_match_id": "6454c2bd-3709-47a6-81ca-9091f97cc9de",
     "result_description": "Match drawn",
-    "score": [
-      {
-        "inning": "New Zealand Inning 1",
-        "o": 70.3,
-        "r": 231,
-        "w": 10
-      },
-      {
-        "inning": "West Indies Inning 1",
-        "o": 75.4,
-        "r": 167,
-        "w": 10
-      },
-      {
-        "inning": "New Zealand Inning 2",
-        "o": 109,
-        "r": 466,
-        "w": 8
-      },
-      {
-        "inning": "West Indies Inning 2",
-        "o": 163.3,
-        "r": 457,
-        "w": 6
-      }
-    ],
     "start_date": "2025-12-01",
     "status": "completed",
     "venue": "Hagley Oval, Christchurch"
@@ -133,32 +35,6 @@
     "outcome": "HOME_WIN",
     "provider_match_id": "192a323e-5bce-4bbf-afcf-4c86e486b164",
     "result_description": "Day 4: 2nd Session - South Africa need 94 runs",
-    "score": [
-      {
-        "inning": "Pakistan Inning 1",
-        "o": 110.4,
-        "r": 378,
-        "w": 10
-      },
-      {
-        "inning": "South Africa Inning 1",
-        "o": 84,
-        "r": 269,
-        "w": 10
-      },
-      {
-        "inning": "Pakistan Inning 2",
-        "o": 46.1,
-        "r": 167,
-        "w": 10
-      },
-      {
-        "inning": "South Africa Inning 2",
-        "o": 60.1,
-        "r": 183,
-        "w": 8
-      }
-    ],
     "start_date": "2025-10-12",
     "status": "completed",
     "venue": "Gaddafi Stadium, Lahore"
@@ -167,20 +43,6 @@
     "outcome": "AWAY_WIN",
     "provider_match_id": "e35f8bd6-36f8-4cf4-b736-6a74fa5cf34c",
     "result_description": "South Africa won by 8 wkts",
-    "score": [
-      {
-        "inning": "Pakistan Inning 1",
-        "o": 113.4,
-        "r": 333,
-        "w": 10
-      },
-      {
-        "inning": "South Africa Inning 1",
-        "o": 94,
-        "r": 285,
-        "w": 8
-      }
-    ],
     "start_date": "2025-10-20",
     "status": "completed"
   },
@@ -188,32 +50,6 @@
     "outcome": "DRAW",
     "provider_match_id": "e4b9a5ae-f690-4df6-b70c-93ec5441684a",
     "result_description": "Match drawn",
-    "score": [
-      {
-        "inning": "Bangladesh Inning 1",
-        "o": 153.4,
-        "r": 495,
-        "w": 10
-      },
-      {
-        "inning": "Sri Lanka Inning 1",
-        "o": 131.2,
-        "r": 485,
-        "w": 10
-      },
-      {
-        "inning": "Bangladesh Inning 2",
-        "o": 87,
-        "r": 285,
-        "w": 6
-      },
-      {
-        "inning": "Sri Lanka Inning 2",
-        "o": 32,
-        "r": 72,
-        "w": 4
-      }
-    ],
     "start_date": "2025-06-17",
     "status": "completed",
     "venue": "Galle International Stadium, Galle"
@@ -222,32 +58,6 @@
     "outcome": "AWAY_WIN",
     "provider_match_id": "e80592f5-2dc3-40fc-80f9-cc58d193bae8",
     "result_description": "Australia won by 133 runs",
-    "score": [
-      {
-        "inning": "Australia Inning 1",
-        "o": 66.5,
-        "r": 286,
-        "w": 10
-      },
-      {
-        "inning": "West Indies Inning 1",
-        "o": 73.2,
-        "r": 253,
-        "w": 10
-      },
-      {
-        "inning": "Australia Inning 2",
-        "o": 71.3,
-        "r": 243,
-        "w": 10
-      },
-      {
-        "inning": "West Indies Inning 2",
-        "o": 34.3,
-        "r": 143,
-        "w": 10
-      }
-    ],
     "start_date": "2025-07-03",
     "status": "completed",
     "venue": "National Cricket Stadium, St Georges, Grenada"
@@ -256,32 +66,6 @@
     "outcome": "AWAY_WIN",
     "provider_match_id": "0561cc26-b966-42b4-951c-94ab581d0643",
     "result_description": "Australia won by 176 runs",
-    "score": [
-      {
-        "inning": "Australia Inning 1",
-        "o": 70.3,
-        "r": 225,
-        "w": 10
-      },
-      {
-        "inning": "West Indies Inning 1",
-        "o": 52.1,
-        "r": 143,
-        "w": 10
-      },
-      {
-        "inning": "Australia Inning 2",
-        "o": 37,
-        "r": 121,
-        "w": 10
-      },
-      {
-        "inning": "West Indies Inning 2",
-        "o": 14.3,
-        "r": 27,
-        "w": 10
-      }
-    ],
     "start_date": "2025-07-12",
     "status": "completed",
     "venue": "Sabina Park, Kingston, Jamaica"

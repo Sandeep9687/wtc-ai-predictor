@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  push:
+    branches: ['feature/qualification-dashboard']
+    paths:
+      - 'backend/update_results.py'
+      - 'backend/live_results.py'
+      - '.github/workflows/sync-results.yml'
 permissions:
   contents: write
 concurrency:
@@ -31,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update WTC live and final scores"
+          git commit -m "Update WTC schedule and results"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

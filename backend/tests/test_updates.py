@@ -1,5 +1,5 @@
 import unittest
-from backend.update_results import merge_results, identify, date_matches, has_scores
+from backend.update_results import merge_results, identify, date_matches
 from backend.live_results import overlay_results
 
 F = {"match_id": "WTC26_PAK_SL_2", "home_team": "PAK", "away_team": "SL",
@@ -57,27 +57,22 @@ class UpdateTests(unittest.TestCase):
         updates, _ = merge_results([F], [M], {}, {})
         self.assertEqual(merge_results([F], [M], updates, {})[0], updates)
 
-    def test_backfill_completed(self):
+    def test_skip_historical_completed(self):
         f={**F,"status":"completed","outcome":"AWAY_WIN"}
-        score=[{"inning":"Pakistan Inning 1","r":250,"w":10},{"inning":"Sri Lanka Inning 1","r":300,"w":10}]
-        m={**M,"score":score,"venue":"Rawalpindi"}
-        updates,_=merge_results([f],[m],{}, {})
-        self.assertTrue(has_scores(updates[f["match_id"]],f))
-        row=overlay_results([dict(f)],updates)[0]
-        self.assertEqual(row["score"],score)
-        self.assertEqual(row["venue"],"Rawalpindi")
-        self.assertEqual(row["outcome"],"AWAY_WIN")
-        self.assertEqual(merge_results([f],[M],updates,{})[0],updates)
-    def test_conflicting_completed_result(self):
-        f={**F,"status":"completed","outcome":"DRAW"}
-        updates,unmatched=merge_results([f],[M],{}, {})
+        updates,_=merge_results([f],[{**M,"score":[{"r":250}]}],{}, {})
         self.assertEqual(updates,{})
-        self.assertIn("Result conflict: "+F["match_id"],unmatched)
-    def test_live_to_final_missing_score(self):
-        live={**M,"matchEnded":False,"status":"Day 2","score":[{"inning":"Pakistan Inning 1","r":50,"w":1}]}
+    def test_lock_newly_completed(self):
+        updates,_=merge_results([F],[M],{}, {})
+        changed,_=merge_results([F],[{**M,"status":"Pakistan won by 4 wickets"}],updates,{})
+        self.assertEqual(changed,updates)
+    def test_live_to_final(self):
+        live={**M,"matchEnded":False,"status":"Day 2","score":[{"r":50}]}
         prior,_=merge_results([F],[live],{}, {})
+        self.assertEqual(prior[F["match_id"]]["status"],"live")
         final,_=merge_results([F],[M],prior,{})
-        self.assertEqual(final[F["match_id"]]["score"],[])
+        self.assertEqual(final[F["match_id"]]["status"],"completed")
+        self.assertNotIn("score",final[F["match_id"]])
+        self.assertEqual(final[F["match_id"]]["outcome"],"AWAY_WIN")
     def test_overlay(self):
         updates, _ = merge_results([F], [M], {}, {})
         row = overlay_results([{**F, "prob_home_win": .5}], updates)[0]
