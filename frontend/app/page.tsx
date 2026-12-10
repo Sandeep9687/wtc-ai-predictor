@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Sparkles, BrainCircuit, ChevronDown, ChevronUp } from "lucide-react";
+import { Sparkles, BrainCircuit, ChevronDown, ChevronUp, RotateCcw, Share2 } from "lucide-react";
+import { FLAGS, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
 
 interface Standing {
   rank: number;
@@ -114,8 +115,49 @@ export default function WtcPredictorPage() {
 
   const [error, setError] = useState("");
   const [lastRefresh, setLastRefresh] = useState("");
+  const [ranges,setRanges]=useState<Ranges>({});
+  const [teamFilter,setTeamFilter]=useState("ALL");
+  const [statusFilter,setStatusFilter]=useState("all");
+  const [shareMessage,setShareMessage]=useState("");
+  const [shareLink,setShareLink]=useState("");
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{
+    try {
+      const raw=new URLSearchParams(window.location.search).get("picks");
+      if(raw&&raw.length<=12000){
+        const parsed=JSON.parse(raw);
+        if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))
+          setUserPicks(Object.fromEntries(Object.entries(parsed).filter(([k,v])=>/^WTC\d{2}_[A-Z]+_[A-Z]+_\d+$/.test(k)&&typeof v==="string"&&["HOME_WIN","AWAY_WIN","DRAW","TIE"].includes(v))) as Picks);
+      }
+    } catch {setShareMessage("Invalid scenario link; showing baseline.");}
+    setReady(true);
+  },[]);
+  const pending=fixtures.filter(f=>f.status!=="completed");
+  const version=fixtures.map(f=>f.match_id+":"+f.status+":"+f.outcome).join("|");
+  const visibleFixtures=fixtures.filter(f=>(teamFilter==="ALL"||[f.home_team,f.away_team].includes(teamFilter))&&(statusFilter==="all"||(statusFilter==="remaining"?f.status!=="completed":f.status===statusFilter)));
+  const applyPicks=(p:Picks)=>setUserPicks(Object.fromEntries(Object.entries(p).filter(([id])=>pending.some(f=>f.match_id===id))));
+  const autoPredict=()=>{
+    const next={...userPicks};
+    for(const f of pending){
+      if(next[f.match_id])continue;
+      const options:[string,number][]=[["HOME_WIN",f.prob_home_win],["DRAW",f.prob_draw],["AWAY_WIN",f.prob_away_win]];
+      options.sort((a,b)=>b[1]-a[1]);next[f.match_id]=options[0][0];
+    }
+    applyPicks(next);
+  };
+  const share=async()=>{
+    const url=new URL(window.location.href);
+    if(Object.keys(userPicks).length)url.searchParams.set("picks",JSON.stringify(userPicks));else url.searchParams.delete("picks");
+    setShareLink(url.toString());
+    try{await navigator.clipboard.writeText(url.toString());setShareMessage("Scenario link copied.");}catch{setShareMessage("Copy the link below.");}
+  };
+  const reset=()=>{
+    setUserPicks({});setShareLink("");setShareMessage("");
+    const url=new URL(window.location.href);url.searchParams.delete("picks");window.history.replaceState(null,"",url.toString());
+  };
 
   useEffect(() => {
+    if (!ready) return;
     let active = true;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
@@ -123,10 +165,11 @@ export default function WtcPredictorPage() {
       try {
         const res = await fetch("/api/wtc-state", { cache: "no-store", signal: controller.signal });
         if (!res.ok) throw new Error("Unable to load standings");
-        const data = await res.json() as { standings: Standing[]; fixtures: Fixture[] };
+        const data = await res.json() as { standings: Standing[]; fixtures: Fixture[]; pct_ranges: Ranges };
         const eligible = new Set(data.fixtures.filter(f => f.status !== "completed").map(f => f.match_id));
         const picks = Object.fromEntries(Object.entries(userPicks).filter(([id]) => eligible.has(id)));
         let next = data.standings;
+        let nextRanges = data.pct_ranges || {};
         if (Object.keys(picks).length) {
           const sim = await fetch("/api/simulate", {
             method: "POST",
@@ -135,12 +178,15 @@ export default function WtcPredictorPage() {
             signal: controller.signal,
           });
           if (!sim.ok) throw new Error("Unable to simulate standings");
-          next = (await sim.json()).standings;
+          const simulation=await sim.json();
+          next=simulation.standings;
+          nextRanges=simulation.pct_ranges || {};
         }
         if (!active) return;
         setFixtures(data.fixtures);
         setBaselineRanks(Object.fromEntries(data.standings.map(t => [t.code, t.rank])));
         setStandings(next);
+        setRanges(nextRanges);
         if (Object.keys(picks).length !== Object.keys(userPicks).length) setUserPicks(picks);
         setError("");
         setLastRefresh(new Date().toLocaleTimeString());
@@ -152,10 +198,10 @@ export default function WtcPredictorPage() {
     };
     refresh();
     return () => { active = false; controller.abort(); clearTimeout(timer); };
-  }, [userPicks]);
+  }, [userPicks, ready]);
 
   const handlePick = (matchId: string, outcome: string) => {
-    setUserPicks(prev => ({ ...prev, [matchId]: outcome }));
+    setUserPicks(prev => { const next={...prev}; if(next[matchId]===outcome) delete next[matchId]; else next[matchId]=outcome; return next; });
   };
 
   const renderRankMovement = (team: Standing) => {
@@ -191,11 +237,28 @@ export default function WtcPredictorPage() {
         </div>
       </header>
 
+      <section className="mb-6 bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <div className="flex flex-wrap gap-2 items-center">
+          <button disabled={!pending.some(f=>!userPicks[f.match_id])} onClick={autoPredict} className="flex gap-1 items-center rounded bg-[#1a237e] text-white px-3 py-2 text-xs font-bold disabled:opacity-40"><Sparkles className="w-4 h-4"/> AI Auto Predict</button>
+          <button onClick={reset} className="flex gap-1 items-center rounded border px-3 py-2 text-xs font-semibold"><RotateCcw className="w-4 h-4"/> Reset All</button>
+          <button onClick={share} className="flex gap-1 items-center rounded border px-3 py-2 text-xs font-semibold"><Share2 className="w-4 h-4"/> Share Scenario</button>
+          <span className="text-xs text-slate-500">{fixtures.length-pending.length} completed · {pending.length} remaining · {Object.keys(userPicks).length} selected</span>
+        </div>
+        <p className="text-[11px] text-slate-500 mt-2">Auto Predict fills only unselected matches with their most likely model outcome. Click a selected outcome again to undo it.</p>
+        {shareMessage&&<p role="status" className="text-xs mt-2">{shareMessage}</p>}
+        {shareLink&&<input aria-label="Scenario link" readOnly value={shareLink} onFocus={e=>e.target.select()} className="border rounded p-2 text-xs w-full mt-1"/>}
+      </section>
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         
         {/* Left Column: Match List */}
-        <div className="w-full lg:w-[60%] flex flex-col gap-6">
-          {fixtures.map((f) => {
+        <div className="w-full lg:flex-[3] min-w-0 flex flex-col gap-6">
+          <div className="bg-white border rounded-lg p-3 flex flex-wrap gap-2 items-center text-xs">
+            <label>Team <select value={teamFilter} onChange={e=>setTeamFilter(e.target.value)} className="border rounded p-2 ml-1"><option value="ALL">All teams</option>{Object.entries(NAMES).map(([c,n])=><option key={c} value={c}>{FLAGS[c]} {n}</option>)}</select></label>
+            <label>Status <select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="border rounded p-2 ml-1"><option value="all">All matches</option><option value="remaining">Remaining</option><option value="completed">Completed</option><option value="live">Live</option></select></label>
+            <span className="text-slate-500">{visibleFixtures.length} matches</span>
+          </div>
+          {!visibleFixtures.length&&fixtures.length>0&&<p className="text-sm text-slate-500">No matching fixtures.</p>}
+          {visibleFixtures.map((f) => {
             const isCompleted = f.status === "completed";
             const currentPick = userPicks[f.match_id];
 
@@ -203,8 +266,8 @@ export default function WtcPredictorPage() {
               <div key={f.match_id} className="bg-white border-b border-slate-200 py-4 shadow-sm rounded-lg">
                 
                 <div className="text-center mb-3">
-                  <h3 className="font-bold text-lg text-slate-800">{f.home_team} vs {f.away_team}</h3>
-                  <p className="text-xs text-slate-500">{f.start_date}</p>
+                  <h3 className="font-bold text-lg text-slate-800">{FLAGS[f.home_team]} {f.home_team} vs {f.away_team} {FLAGS[f.away_team]}</h3>
+                  <p className="text-xs text-slate-500">{f.start_date} · {f.venue}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
                   {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
                   {f.score?.map((s, i) => <p key={i} className="text-xs text-slate-600">{s.inning}: {s.r}/{s.w} ({s.o} ov)</p>)}
@@ -258,6 +321,7 @@ export default function WtcPredictorPage() {
                       <span>{f.away_team}: {Math.round(f.prob_away_win*100)}%</span>
                     </div>
                     <p className="text-[10px] text-slate-500">Precomputed model probabilities, separate from historical statistics.</p>
+                    <MatchImpact matchId={f.match_id} picks={userPicks} version={version} home={f.home_team} away={f.away_team}/>
                   </div>
                 )}
               </div>
@@ -266,7 +330,7 @@ export default function WtcPredictorPage() {
         </div>
 
         {/* Right Column: Sticky Table */}
-        <div className="w-full lg:w-[40%] sticky top-4">
+        <div className="w-full lg:flex-[2] min-w-0 flex flex-col gap-4">
           <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden">
             <div className="p-4 border-b border-slate-200">
               <h2 className="font-extrabold text-[22px] text-[#1a237e] uppercase tracking-tight">WTC Standings Table</h2>
@@ -275,7 +339,7 @@ export default function WtcPredictorPage() {
               </p>
             </div>
             
-            <table className="w-full text-left text-sm whitespace-nowrap">
+            <div className="overflow-x-auto"><table className="w-full text-left text-sm whitespace-nowrap">
               <thead className="bg-white">
                 <tr className="border-b-2 border-emerald-500">
                   <th className="py-3 px-3 text-slate-500 font-bold text-[10px] uppercase text-center w-8">Pos</th>
@@ -293,7 +357,7 @@ export default function WtcPredictorPage() {
                   <tr key={team.code} className="hover:bg-slate-50">
                     <td className="py-3.5 px-3 font-bold text-slate-800 text-center">{team.rank}</td>
                     <td className="py-3.5 px-0 text-center">{renderRankMovement(team)}</td>
-                    <td className="py-3.5 px-2 font-bold text-[#1a237e] uppercase">{team.name}</td>
+                    <td className="py-3.5 px-2 font-bold text-[#1a237e] uppercase">{FLAGS[team.code]} {team.name}</td>
                     <td className="py-3.5 px-3 text-center font-extrabold text-[#1a237e] text-[15px]">{team.pct.toFixed(2)}</td>
                     <td className="py-3.5 px-2 text-center font-bold text-[#1a237e]">{team.matches}</td>
                     <td className="py-3.5 px-2 text-center font-bold text-[#1a237e]">{team.wins}</td>
@@ -302,8 +366,11 @@ export default function WtcPredictorPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
+          <QualificationOdds standings={standings}/>
+          <ScenarioExplorer picks={userPicks} version={version} onApply={applyPicks}/>
+          <PctRanges ranges={ranges}/>
         </div>
 
       </div>
