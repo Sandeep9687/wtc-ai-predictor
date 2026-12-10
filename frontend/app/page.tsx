@@ -70,9 +70,15 @@ function RecordLine({ r }: { r: MatchRecord }) {
 }
 
 function formatDate(value:string){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return value||"Date unavailable";
-  const d=new Date(value+"T00:00:00Z");
-  return Number.isNaN(d.getTime())?value:d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const iso=/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(value);
+  if(iso)return months[Number(iso[2])-1]+" "+iso[1];
+  const words=/^([A-Za-z]+)\s+(\d{4})$/.exec(value);
+  if(words){
+    const month=months.find(m=>m.toLowerCase()===words[1].slice(0,3).toLowerCase());
+    if(month)return month+" "+words[2];
+  }
+  return value||"Date unavailable";
 }
 
 function InsightsPanel({ f }: { f: Fixture }) {
@@ -86,7 +92,7 @@ function InsightsPanel({ f }: { f: Fixture }) {
         {info.teams.map(t => <div key={t.code} className="bg-white border rounded p-2">
           <p className="font-bold text-slate-800">{t.code}</p>
           <div className="flex flex-wrap gap-1 mt-1">
-            {t.recent.map((r, i) => <span key={i} title={r.date + " vs " + r.opponent} className={"rounded px-1.5 py-1 text-center font-bold " + FORM_COLORS[r.result]}>
+            {t.recent.map((r, i) => <span key={i} title={formatDate(r.date) + " vs " + r.opponent} className={"rounded px-1.5 py-1 text-center font-bold " + FORM_COLORS[r.result]}>
               {r.result}<span className="block text-[9px] font-normal">{r.opponent}</span>
             </span>)}
             {!t.recent.length && <span>No recorded results</span>}

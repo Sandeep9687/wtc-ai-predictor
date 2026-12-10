@@ -27,7 +27,7 @@
     "outcome": "DRAW",
     "provider_match_id": "6454c2bd-3709-47a6-81ca-9091f97cc9de",
     "result_description": "Match drawn",
-    "start_date": "2025-12-01",
+    "start_date": "2025-12-02",
     "status": "completed",
     "venue": "Hagley Oval, Christchurch"
   },
@@ -44,7 +44,8 @@
     "provider_match_id": "e35f8bd6-36f8-4cf4-b736-6a74fa5cf34c",
     "result_description": "South Africa won by 8 wkts",
     "start_date": "2025-10-20",
-    "status": "completed"
+    "status": "completed",
+    "venue": "Rawalpindi Cricket Stadium, Rawalpindi"
   },
   "WTC25_SL_BAN_1": {
     "outcome": "DRAW",
@@ -60,7 +61,7 @@
     "result_description": "Australia won by 133 runs",
     "start_date": "2025-07-03",
     "status": "completed",
-    "venue": "National Cricket Stadium, St Georges, Grenada"
+    "venue": "National Cricket Stadium, St George's, Grenada"
   },
   "WTC25_WI_AUS_3": {
     "outcome": "AWAY_WIN",
@@ -68,6 +69,6 @@
     "result_description": "Australia won by 176 runs",
     "start_date": "2025-07-12",
     "status": "completed",
-    "venue": "Sabina Park, Kingston, Jamaica"
+    "venue": "Sabina Park, Kingston"
   }
 }
