@@ -38,7 +38,9 @@ def load_updates():
 def overlay_results(fixtures, updates):
     for fixture in fixtures:
         update = updates.get(fixture["match_id"])
-        if fixture.get("status") == "completed" or not isinstance(update, dict):
+        if not isinstance(update, dict):
+            continue
+        if fixture.get("status") == "completed" and (update.get("status") != "completed" or update.get("outcome") != fixture.get("outcome")):
             continue
         status = update.get("status")
         outcome = update.get("outcome")

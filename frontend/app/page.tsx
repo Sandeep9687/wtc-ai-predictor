@@ -74,12 +74,12 @@ function RecordLine({ r }: { r: MatchRecord }) {
 }
 
 function fixtureInnings(f:Fixture):Innings[]{
-  if(f.scorecard?.innings.length)return f.scorecard.innings;
-  return (f.score||[]).flatMap(s=>{
+  const provider = (f.score||[]).flatMap(s=>{
     const name=(s.inning||"").toLowerCase();
     const code=[f.home_team,f.away_team].find(c=>name===NAMES[c].toLowerCase()||name.startsWith(NAMES[c].toLowerCase()+" ")||name.startsWith(c.toLowerCase()+" "));
     return code&&typeof s.r==="number"&&typeof s.w==="number"?[{team:code,runs:s.r,wickets:s.w}]:[];
   });
+  return provider.length >= (f.scorecard?.innings.length || 0) ? provider : f.scorecard!.innings;
 }
 
 function InsightsPanel({ f }: { f: Fixture }) {
