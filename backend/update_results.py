@@ -103,17 +103,18 @@ def parse_result(match, fixture):
                 result = "HOME_WIN"
             elif code == fixture["away_team"]:
                 result = "AWAY_WIN"
+    score = []
+    for s in match.get("score") or []:
+        if isinstance(s, dict):
+            score.append({k: s[k] for k in ("inning", "r", "w", "o") if k in s})
+    metadata = {"provider_match_id": match["id"], "start_date": start,
+                "result_description": status, "score": score}
+    if isinstance(match.get("venue"), str) and match["venue"].strip():
+        metadata["venue"] = match["venue"].strip()
     if result:
-        return {"status": "completed", "outcome": result,
-                "provider_match_id": match["id"], "start_date": start,
-                "result_description": status}
+        return {"status": "completed", "outcome": result, **metadata}
     if match.get("matchStarted") is True and match.get("matchEnded") is False:
-        score = []
-        for s in match.get("score") or []:
-            if isinstance(s, dict):
-                score.append({k: s[k] for k in ("inning", "r", "w", "o") if k in s})
-        return {"status": "live", "outcome": None, "provider_match_id": match["id"],
-                "start_date": start, "result_description": status, "score": score}
+        return {"status": "live", "outcome": None, **metadata}
     return None
 
 

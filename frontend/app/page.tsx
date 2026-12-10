@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, BrainCircuit, ChevronDown, ChevronUp, RotateCcw, Share2 } from "lucide-react";
 import { TeamFlag, TeamName, NAMES, QualificationOdds, PctRanges, ScenarioExplorer, MatchImpact, Ranges, Picks } from "./prediction-tools";
+import { ArchiveMatch, History, Innings, HistoricalHeadToHead, TeamScore, formatDate } from "./match-history";
 
 interface Standing {
   rank: number;
@@ -25,6 +26,7 @@ interface MatchInsight {
   venue: string | null;
   archive_as_of: string | null;
   head_to_head: MatchRecord;
+  historical_head_to_head?: History;
   teams: { code: string; recent: { result: "W" | "L" | "D" | "T"; date: string; opponent: string }[];
     form: MatchRecord; ground: MatchRecord | null; ground_scope: string | null }[];
 }
@@ -38,6 +40,8 @@ interface Fixture {
   start_date: string;
   status: "completed" | "upcoming" | "live";
   result_description?: string;
+  scorecard?: ArchiveMatch;
+  scorecard_note?: string;
   score?: { inning?: string; r?: number; w?: number; o?: number }[];
   outcome: string | null;
   prob_home_win: number;
@@ -67,6 +71,15 @@ const FORM_COLORS = {
 
 function RecordLine({ r }: { r: MatchRecord }) {
   return <span>{r.played} played · {r.wins} W · {r.losses} L · {r.draws} D{r.ties ? " · " + r.ties + " T" : ""}{r.win_pct !== null ? " · " + r.win_pct.toFixed(1) + "% wins" : ""}</span>;
+}
+
+function fixtureInnings(f:Fixture):Innings[]{
+  if(f.scorecard?.innings.length)return f.scorecard.innings;
+  return (f.score||[]).flatMap(s=>{
+    const name=(s.inning||"").toLowerCase();
+    const code=[f.home_team,f.away_team].find(c=>name===NAMES[c].toLowerCase()||name.startsWith(NAMES[c].toLowerCase()+" ")||name.startsWith(c.toLowerCase()+" "));
+    return code&&typeof s.r==="number"&&typeof s.w==="number"?[{team:code,runs:s.r,wickets:s.w}]:[];
+  });
 }
 
 function InsightsPanel({ f }: { f: Fixture }) {
@@ -99,10 +112,7 @@ function InsightsPanel({ f }: { f: Fixture }) {
       </div>}
       {info.venue && <p className="mt-1 text-[10px] text-slate-500">{info.archive_as_of ? <>Historical sample through {info.archive_as_of} · <a href="https://cricsheet.org/downloads/" target="_blank" rel="noreferrer" className="underline">Cricsheet (ODC-BY)</a>. Not all-time coverage.</> : "Historical archive not yet imported; available WTC records only."}</p>}
     </div>
-    <div className="border-t pt-2">
-      <h4 className="font-bold text-slate-800">Head-to-head · current WTC cycle</h4>
-      {info.head_to_head.played ? <p>{f.home_team}: <RecordLine r={info.head_to_head}/></p> : <p>No completed meeting recorded this cycle.</p>}
-    </div>
+    <HistoricalHeadToHead history={info.historical_head_to_head} home={f.home_team} away={f.away_team}/>
     <p className="text-[10px] text-slate-500">W = win, L = loss, D = draw, T = tie. Records are descriptive, not guarantees.</p>
   </div>;
 }
@@ -262,25 +272,31 @@ export default function WtcPredictorPage() {
           {visibleFixtures.map((f) => {
             const isCompleted = f.status === "completed";
             const currentPick = userPicks[f.match_id];
+            const innings = fixtureInnings(f);
+            const venue = f.scorecard?.venue || f.venue;
+            const city = f.scorecard?.city;
+            const location = city && !venue.toLowerCase().includes(city.toLowerCase()) ? venue+", "+city : venue;
 
             return (
               <div key={f.match_id} className="bg-white border-b border-slate-200 py-4 shadow-sm rounded-lg shrink-0">
                 
                 <div className="text-center mb-3">
                   <h3 className="font-bold text-lg text-slate-800"><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
-                  <p className="text-xs text-slate-500">{f.start_date} · {f.venue}</p>
+                  <p className="text-xs text-slate-500">{formatDate(f.scorecard?.start_date || f.start_date)} · {location}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
-                  {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
-                  {f.score?.map((s, i) => <p key={i} className="text-xs text-slate-600">{s.inning}: {s.r}/{s.w} ({s.o} ov)</p>)}
+                  {(f.scorecard?.result_description || f.result_description) && <p className="text-xs text-slate-600">{f.scorecard?.result_description || f.result_description}</p>}
+                  {f.scorecard_note && <p className="text-[10px] text-slate-500">{f.scorecard_note}</p>}
+                  {!isCompleted && f.score?.map((s, i) => <p key={i} className="text-xs text-slate-600">{s.inning}: {s.r}/{s.w} ({s.o} ov)</p>)}
                 </div>
                 
-                <div className="flex h-14 mx-auto max-w-[90%] md:max-w-lg rounded overflow-hidden">
+                <div className="flex min-h-14 mx-auto max-w-[90%] md:max-w-lg rounded overflow-hidden">
                   <button 
                     disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "HOME_WIN")}
-                    className={`flex-1 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
+                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
                   >
-                    {f.home_team}
+                    <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.home_team]}</span>
+                    {isCompleted && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.home_team}/></span>}
                   </button>
 
                   <button 
@@ -297,9 +313,10 @@ export default function WtcPredictorPage() {
                   <button 
                     disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "AWAY_WIN")}
-                    className={`flex-1 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
+                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-extrabold text-xl uppercase transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
                   >
-                    {f.away_team}
+                    <span className="text-sm sm:text-base leading-tight px-1">{NAMES[f.away_team]}</span>
+                    {isCompleted && <span className="text-sm mt-1"><TeamScore innings={innings} code={f.away_team}/></span>}
                   </button>
                 </div>
 

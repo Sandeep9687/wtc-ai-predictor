@@ -1,0 +1,38 @@
+name: Refresh historical WTC scorecards
+on:
+  push:
+    branches: [main, 'feature/qualification-dashboard']
+    paths:
+      - 'backend/refresh_match_archive.py'
+      - 'backend/match_archive.py'
+      - '.github/workflows/refresh-match-archive.yml'
+  schedule:
+    - cron: '53 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wtc-scorecards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s backend/tests -p 'test_match_archive.py'
+      - run: python -m backend.refresh_match_archive
+      - name: Persist archive
+        run: |
+          git add backend/data/test_match_archive.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh historical WTC scorecards"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

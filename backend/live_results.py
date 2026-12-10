@@ -50,7 +50,7 @@ def overlay_results(fixtures, updates):
             fixture["status"] = "live"
         else:
             continue
-        for field in ("start_date", "result_description", "score", "provider_match_id"):
+        for field in ("start_date", "result_description", "score", "provider_match_id", "venue"):
             if field in update:
                 fixture[field] = update[field]
     return fixtures

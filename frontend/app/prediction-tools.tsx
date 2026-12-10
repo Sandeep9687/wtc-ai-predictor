@@ -10,13 +10,13 @@ const FLAG_URLS: Record<string,string> = {
   PAK:"https://flagcdn.com/w80/pk.png",
   SA:"https://flagcdn.com/w80/za.png",
   SL:"https://flagcdn.com/w80/lk.png",
-  WI:"https://upload.wikimedia.org/wikipedia/commons/1/18/WestIndiesCricketFlagPre1999.svg"
+  WI:"https://static.cricbuzz.com/a/img/v1/i1/c776191/i.jpg"
 };
 export const NAMES:Record<string,string>={AUS:"Australia",BAN:"Bangladesh",ENG:"England",IND:"India",NZ:"New Zealand",PAK:"Pakistan",SA:"South Africa",SL:"Sri Lanka",WI:"West Indies"};
 export function TeamFlag({code}:{code:string}){
   const src=FLAG_URLS[code];
   if(!src)return null;
-  return <img src={src} alt="" title={code==="WI"?"West Indies historic cricket flag":NAMES[code]+" flag"} width={24} height={16} className="inline-block align-middle w-6 h-4 object-contain shrink-0 rounded-sm" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>;
+  return <img src={src} alt="" title={NAMES[code]+" flag"} width={24} height={16} className="inline-block align-middle w-6 h-4 object-contain shrink-0 rounded-sm" onError={e=>{if(code==="WI"&&!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback="1";e.currentTarget.src="https://commons.wikimedia.org/wiki/Special:FilePath/WestIndiesCricketFlagPre1999.svg";}else e.currentTarget.style.visibility="hidden";}}/>;
 }
 export function TeamName({code,name}:{code:string;name?:string}){
   return <span className="inline-flex items-center gap-1.5"><TeamFlag code={code}/><span>{name||NAMES[code]||code}</span></span>;
