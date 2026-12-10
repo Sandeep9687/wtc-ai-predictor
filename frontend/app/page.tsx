@@ -273,7 +273,6 @@ export default function WtcPredictorPage() {
                   <h3 className="font-bold text-lg text-slate-800"><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
                   <p className="text-xs text-slate-500">{formatDate(f.start_date)} · {f.venue}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
-                  {f.result_description && <p className="text-xs text-slate-600">{f.result_description}</p>}
 
                 </div>
                 
@@ -308,15 +307,15 @@ export default function WtcPredictorPage() {
                   </button>
                 </div>
 
-                <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
-                  <span className="text-xs text-slate-500">{isCompleted ? "Completed" : f.status === "live" ? "In progress" : "Upcoming"}</span>
+                {!isCompleted && <div className="flex justify-between items-center mt-3 max-w-[90%] md:max-w-lg mx-auto px-1">
+                  {!isCompleted && <span className="text-xs text-slate-500">{f.status === "live" ? "In progress" : "Upcoming"}</span>}
 
                   {!isCompleted && (
                     <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">
                       <BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
                     </button>
                   )}
-                </div>
+                </div>}
 
                 {!isCompleted && expandedInsights[f.match_id] && (
                   <div className="max-w-[90%] md:max-w-lg mx-auto mt-2 bg-slate-50 border border-slate-200 p-3 rounded text-xs text-slate-600">
