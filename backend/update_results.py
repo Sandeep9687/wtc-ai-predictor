@@ -85,12 +85,13 @@ def identify(match, fixtures, mapping):
     return candidates[0] if len(candidates) == 1 else None
 
 
-def parse_result(match, fixture):
+def parse_result(match, fixture, today=None):
+    today = today or datetime.now(timezone.utc).date()
     start = str(match.get("date") or match.get("dateTimeGMT"))[:10]
     try:
-        if date.fromisoformat(start) > datetime.now(timezone.utc).date():
+        if date.fromisoformat(start) > today:
             metadata = {"provider_match_id": match["id"], "start_date": start}
-            if isinstance(match.get("venue"), str) and match["venue"].strip():
+            if isinstance(match.get("venue"), str) and match["venue"].strip().lower() not in ("", "tba", "tbd", "unknown"):
                 metadata["venue"] = match["venue"].strip()
             return {"status": "upcoming", "outcome": None, **metadata}
     except ValueError:
@@ -113,7 +114,7 @@ def parse_result(match, fixture):
                 result = "AWAY_WIN"
     metadata = {"provider_match_id": match["id"], "start_date": start,
                 "result_description": status, "result_source": "CricketData"}
-    if isinstance(match.get("venue"), str) and match["venue"].strip():
+    if isinstance(match.get("venue"), str) and match["venue"].strip().lower() not in ("", "tba", "tbd", "unknown"):
         metadata["venue"] = match["venue"].strip()
     if result:
         return {"status": "completed", "outcome": result, **metadata}
@@ -124,7 +125,7 @@ def parse_result(match, fixture):
     return None
 
 
-def merge_results(fixtures, matches, previous, explicit_mapping):
+def merge_results(fixtures, matches, previous, explicit_mapping, today=None):
     """Update only originally unfinished fixtures. Final results stay locked."""
     mapping = dict(explicit_mapping)
     for mid, update in previous.items():
@@ -145,7 +146,7 @@ def merge_results(fixtures, matches, previous, explicit_mapping):
         mid = fixture["match_id"]
         if fixture["status"] == "completed" or previous.get(mid, {}).get("status") == "completed":
             continue
-        update = parse_result(match, fixture)
+        update = parse_result(match, fixture, today)
         if not update:
             continue
         if previous.get(mid, {}).get("status") == "live" and update["status"] == "upcoming":
@@ -329,7 +330,7 @@ def synchronize(key, fixtures, previous, mapping, cache, series_ids=(), now=None
 
     # Keep validated IDs, then prioritize recently active matches.
     remember_match_ids(unfinished, batches, mapping)
-    provisional, _ = merge_results(fixtures, batches, previous, mapping)
+    provisional, _ = merge_results(fixtures, batches, previous, mapping, today)
     active = []
     for f in unfinished:
         mid = f["match_id"]
@@ -359,7 +360,7 @@ def synchronize(key, fixtures, previous, mapping, cache, series_ids=(), now=None
         if offset and REQUEST_COUNT < REQUEST_LIMIT:
             attempt("Current matches first page", lambda: current(0))
     remember_match_ids(unfinished, batches, mapping)
-    updates, unmatched = merge_results(fixtures, batches, previous, mapping)
+    updates, unmatched = merge_results(fixtures, batches, previous, mapping, today)
     return updates, unmatched, batches, failures
 
 
