@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-13",
   "from_date": "2001-12-19",
   "grounds": {
     "adelaide oval": {
@@ -2512,11 +2512,11 @@
     },
     "perth stadium": {
       "AUS": {
-        "draws": 0,
+        "draws": 1,
         "losses": 1,
-        "played": 6,
+        "played": 7,
         "ties": 0,
-        "win_pct": 83.3,
+        "win_pct": 71.4,
         "wins": 5
       },
       "ENG": {
@@ -2536,9 +2536,9 @@
         "wins": 1
       },
       "NZ": {
-        "draws": 0,
+        "draws": 1,
         "losses": 1,
-        "played": 1,
+        "played": 2,
         "ties": 0,
         "win_pct": 0.0,
         "wins": 0
