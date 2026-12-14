@@ -5,6 +5,7 @@ on:
     paths:
       - 'backend/refresh_ground_records.py'
       - 'backend/match_insights.py'
+      - 'backend/tests/test_sync_recovery.py'
       - '.github/workflows/refresh-ground-records.yml'
   schedule:
     - cron: '41 3 * * *'

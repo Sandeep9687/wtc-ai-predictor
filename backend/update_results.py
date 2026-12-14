@@ -47,8 +47,15 @@ def date_matches(value, start):
         return fixture_month(value) == start.strftime("%Y-%m")
 
 
+def is_test(match):
+    kind = str(match.get("matchType") or "").strip().lower()
+    if kind in ("test", "test match", "test cricket"):
+        return True
+    return not kind and bool(re.search(r"\b(?:\d+(?:st|nd|rd|th)?\s+test|test\s+\d+)\b", str(match.get("name", "")), re.I))
+
+
 def identify(match, fixtures, mapping):
-    if str(match.get("matchType", "")).lower() != "test":
+    if not is_test(match):
         return None
     names = match.get("teams") or [
         (x.get("name") or x.get("shortname")) for x in match.get("teamInfo", []) if isinstance(x, dict)
@@ -140,7 +147,7 @@ def merge_results(fixtures, matches, previous, explicit_mapping, today=None):
             continue
         fixture = identify(match, fixtures, mapping)
         if fixture is None:
-            if str(match.get("matchType", "")).lower() == "test":
+            if is_test(match):
                 unmatched.append(str(match.get("name", ""))[:120])
             continue
         mid = fixture["match_id"]
@@ -279,6 +286,12 @@ def discover_group(key, fixtures, cache, mapping, today, search_variant=0):
         # A stale or wrong series ID should not prevent rediscovery.
         cache.pop(gid, None)
     print(f"Series {gid}: {len(batch)} matches, {len(matched)} matched scheduled Tests")
+    if not matched:
+        for m in batch[:12]:
+            if isinstance(m, dict):
+                print("Unmatched series fixture:", str(m.get("name") or "")[:100],
+                      "type:", str(m.get("matchType") or "")[:20],
+                      "date:", str(m.get("date") or m.get("dateTimeGMT") or "")[:25])
     return batch
 
 

@@ -41,6 +41,10 @@ class RecoveryTests(unittest.TestCase):
                 sync.discover_group("fake",[F],cache,{},NOW.date(),variant)
         self.assertEqual(cache["WTC27_AUS_NZ"],"s1")
 
+    def test_explicit_test_name_when_type_missing(self):
+        self.assertEqual(sync.identify({**M,"matchType":None},[F],{}),F)
+        self.assertIsNone(sync.identify({**M,"matchType":"odi"},[F],{}))
+
     def test_exact_date_without_number(self):
         self.assertEqual(sync.identify({**M,"name":"Australia v New Zealand"},[F],{}),F)
         self.assertIsNone(sync.identify({**M,"date":"2026-12-19","name":"Australia v New Zealand"},[F],{}))
