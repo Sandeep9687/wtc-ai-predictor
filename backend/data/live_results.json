@@ -70,5 +70,26 @@
     "start_date": "2025-07-12",
     "status": "completed",
     "venue": "Sabina Park, Kingston"
+  },
+  "WTC27_AUS_NZ_2": {
+    "outcome": null,
+    "provider_match_id": "180e1d99-7962-4254-87be-4388b6fe7a05",
+    "start_date": "2026-12-17",
+    "status": "upcoming",
+    "venue": "Adelaide Oval, Adelaide"
+  },
+  "WTC27_AUS_NZ_3": {
+    "outcome": null,
+    "provider_match_id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
+    "start_date": "2026-12-26",
+    "status": "upcoming",
+    "venue": "Melbourne Cricket Ground, Melbourne"
+  },
+  "WTC27_AUS_NZ_4": {
+    "outcome": null,
+    "provider_match_id": "98afe783-4363-4def-9252-ab9e891952c5",
+    "start_date": "2027-01-04",
+    "status": "upcoming",
+    "venue": "Sydney Cricket Ground, Sydney"
   }
 }
