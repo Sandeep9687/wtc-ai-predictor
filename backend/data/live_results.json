@@ -91,5 +91,26 @@
     "start_date": "2027-01-04",
     "status": "upcoming",
     "venue": "Sydney Cricket Ground, Sydney"
+  },
+  "WTC27_SA_ENG_1": {
+    "outcome": null,
+    "provider_match_id": "331337d2-5c24-4478-ad50-298525724c95",
+    "start_date": "2026-12-17",
+    "status": "upcoming",
+    "venue": "The Wanderers Stadium, Johannesburg"
+  },
+  "WTC27_SA_ENG_2": {
+    "outcome": null,
+    "provider_match_id": "549686c8-e049-479d-8832-a253a3438830",
+    "start_date": "2026-12-26",
+    "status": "upcoming",
+    "venue": "SuperSport Park, Centurion"
+  },
+  "WTC27_SA_ENG_3": {
+    "outcome": null,
+    "provider_match_id": "ddb979ef-cd30-4152-bed2-630059d364f0",
+    "start_date": "2027-01-03",
+    "status": "upcoming",
+    "venue": "Newlands, Cape Town"
   }
 }
