@@ -28,6 +28,19 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(series["WTC27_AUS_NZ"],"series-1")
         self.assertEqual(ids[F["match_id"]],M["id"])
 
+    def test_ambiguous_series_validated_by_fixture(self):
+        rows=[{"id":"s1","name":"New Zealand tour of Australia, 2026-27","test":4},
+              {"id":"s2","name":"New Zealand tour of Australia, 2026-27","test":4}]
+        def fake(key, endpoint, **params):
+            if endpoint=="series":
+                return {"data":rows}
+            return {"data":{"matchList":[M] if params.get("id")=="s1" else []}}
+        cache={}
+        with patch.object(sync,"request",side_effect=fake):
+            for variant in range(2):
+                sync.discover_group("fake",[F],cache,{},NOW.date(),variant)
+        self.assertEqual(cache["WTC27_AUS_NZ"],"s1")
+
     def test_exact_date_without_number(self):
         self.assertEqual(sync.identify({**M,"name":"Australia v New Zealand"},[F],{}),F)
         self.assertIsNone(sync.identify({**M,"date":"2026-12-19","name":"Australia v New Zealand"},[F],{}))

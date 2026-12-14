@@ -257,14 +257,20 @@ def discover_group(key, fixtures, cache, mapping, today, search_variant=0):
     if not sid:
         f = fixtures[0]
         home, away = TEAM_NAMES[f["home_team"]], TEAM_NAMES[f["away_team"]]
-        # Try an alternate search on successive runs for provider naming variations.
-        query = f"{away} tour of {home}" if search_variant % 2 == 0 else away
+        query = f"{away} tour of {home}"
         rows = request(key, "series", offset=0, search=query).get("data") or []
         candidates = series_candidates(rows, fixtures, today)
         print(f"Series discovery {gid}: {len(candidates)} candidates")
-        if len(candidates) != 1:
+        if not candidates:
             return []
-        sid = candidates[0]["id"]
+        # A search hit alone is never a match identity. Probe candidates in
+        # rotation and cache only when a scheduled Test actually matches.
+        candidates.sort(key=lambda s: (str(s.get("startDate") or s.get("startdate") or ""), str(s["id"])), reverse=True)
+        candidate = candidates[search_variant % len(candidates)]
+        print("Checking series:", str(candidate.get("name", ""))[:120],
+              "start:", str(candidate.get("startDate") or candidate.get("startdate") or "")[:20],
+              "Tests:", candidate.get("test"))
+        sid = candidate["id"]
     batch = series_matches(key, sid)
     matched = [m for m in batch if isinstance(m, dict) and identify(m, fixtures, mapping)]
     if matched:
@@ -321,8 +327,12 @@ def synchronize(key, fixtures, previous, mapping, cache, series_ids=(), now=None
     if groups and not series_ids:
         keys = sorted(groups)
         turn = int(now.timestamp() // 3600)
-        gid = keys[turn % len(keys)]
-        attempt(gid, lambda: discover_group(key, all_groups[gid], cache, mapping, today, turn // len(keys)))
+        ordered = keys[turn % len(keys):] + keys[:turn % len(keys)]
+        for gid in ordered:
+            needed = 1 if gid in cache else 2
+            if REQUEST_COUNT + needed > REQUEST_LIMIT:
+                break
+            attempt(gid, lambda gid=gid: discover_group(key, all_groups[gid], cache, mapping, today, turn // len(keys)))
     for sid in series_ids:
         if REQUEST_COUNT >= REQUEST_LIMIT:
             break
