@@ -973,10 +973,10 @@
     "series_name": "Australia vs New Zealand",
     "home_team": "AUS",
     "away_team": "NZ",
-    "venue": "Perth Stadium",
+    "venue": "Perth Stadium, Perth",
     "start_date": "2026-12-09",
-    "status": "upcoming",
-    "outcome": null,
+    "status": "completed",
+    "outcome": "DRAW",
     "home_penalty": 0,
     "away_penalty": 0,
     "home_elo": 1915,
@@ -985,7 +985,10 @@
     "pace_wicket_pct": 65,
     "spin_wicket_pct": 35,
     "avg_first_innings_score": 310,
-    "historical_draw_pct": 18
+    "historical_draw_pct": 18,
+    "result_description": "Match drawn",
+    "result_source": "ICC",
+    "result_source_url": "https://www.icc-cricket.com/tournaments/world-test-championship/news/state-of-play-as-the-icc-world-test-championship-2025-27-resumes"
   },
   {
     "match_id": "WTC27_AUS_NZ_2",

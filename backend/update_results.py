@@ -12,6 +12,7 @@ DATA = Path(__file__).resolve().parent / "data"
 FIXTURES = DATA / "fixtures_2025_2027.json"
 RESULTS = DATA / "live_results.json"
 MAPPING = DATA / "provider_match_ids.json"
+SERIES_CACHE = DATA / "provider_series_ids.json"
 TEAMS = dict(zip(
     ("australia", "bangladesh", "england", "india", "new zealand",
      "pakistan", "south africa", "sri lanka", "west indies"),
@@ -50,7 +51,7 @@ def identify(match, fixtures, mapping):
     if str(match.get("matchType", "")).lower() != "test":
         return None
     names = match.get("teams") or [
-        x.get("name") for x in match.get("teamInfo", []) if isinstance(x, dict)
+        (x.get("name") or x.get("shortname")) for x in match.get("teamInfo", []) if isinstance(x, dict)
     ]
     if not isinstance(names, list) or len(names) != 2:
         return None
@@ -72,14 +73,14 @@ def identify(match, fixtures, mapping):
         return mapped[0]
     if provider_id in mapping.values():
         return None
-    ordinal = re.search(r"\b(\d+)(?:st|nd|rd|th)\s+test\b", str(match.get("name", "")), re.I)
-    if not ordinal:
-        return None
+    ordinal = re.search(r"\b(?:([0-9]+)(?:st|nd|rd|th)?\s+test|test\s+([0-9]+))\b", str(match.get("name", "")), re.I)
+    number = (ordinal.group(1) or ordinal.group(2)) if ordinal else None
     candidates = [
         f for f in candidates
-        if f["match_id"].rsplit("_", 1)[-1] == ordinal.group(1)
-        and f["match_id"] not in mapping
-        and date_matches(f["start_date"], start)
+        if f["match_id"] not in mapping and date_matches(f["start_date"], start)
+        and (number is None or f["match_id"].rsplit("_", 1)[-1] == number)
+        # With no Test number, a month-only fixture cannot establish identity.
+        and (number is not None or f["start_date"] == start.isoformat())
     ]
     return candidates[0] if len(candidates) == 1 else None
 
@@ -98,27 +99,27 @@ def parse_result(match, fixture):
     if status.lower() in ("match ended", "completed") and match.get("status"):
         status = str(match["status"]).strip().rstrip(".")
     result = None
-    if match.get("matchEnded") is True or match.get("matchEnded") is None:
-        if re.fullmatch(r"(?:match\s+)?(?:drawn|draw|is drawn|was drawn|ended in a draw)", status, re.I):
+    if match.get("matchEnded") is not False:
+        if re.fullmatch(r"(?:match\s+)?(?:drawn|draw|is drawn|was drawn|ended in a draw|ends in a draw)", status, re.I):
             result = "DRAW"
         elif re.fullmatch(r"(?:match\s+)?(?:tied|tie|was tied|ended in a tie)", status, re.I):
             result = "TIE"
         else:
             winner = re.match(r"^(.+?)\s+won\b", status, re.I)
-            code = team(match.get("matchWinner")) or (team(winner.group(1)) if winner else None)
+            code = (team(match.get("matchWinner")) if match.get("matchEnded") is True else None) or (team(winner.group(1)) if winner else None)
             if code == fixture["home_team"]:
                 result = "HOME_WIN"
             elif code == fixture["away_team"]:
                 result = "AWAY_WIN"
     metadata = {"provider_match_id": match["id"], "start_date": start,
-                "result_description": status}
+                "result_description": status, "result_source": "CricketData"}
     if isinstance(match.get("venue"), str) and match["venue"].strip():
         metadata["venue"] = match["venue"].strip()
     if result:
         return {"status": "completed", "outcome": result, **metadata}
     if match.get("matchStarted") is True and match.get("matchEnded") is False:
         return {"status": "live", "outcome": None, **metadata}
-    if match.get("matchStarted") is False and match.get("matchEnded") is not True:
+    if match.get("matchEnded") is not True and (match.get("matchStarted") is False or status.lower() in ("match not started", "not started")):
         return {"status": "upcoming", "outcome": None, **metadata}
     return None
 
@@ -184,74 +185,182 @@ def request(key, endpoint, **params):
     return payload
 
 
-def fetch_matches(key, series_ids=()):
-    matches = []
-    offset = 0
-    for _ in range(2):
-        payload = request(key, "currentMatches", offset=offset)
-        batch = payload.get("data")
-        if not isinstance(batch, list):
-            raise RuntimeError("Unexpected CricketData response.")
-        matches.extend(batch)
-        offset += len(batch)
-        total = (payload.get("info") or {}).get("totalRows")
-        if not batch or (isinstance(total, int) and offset >= total):
-            break
-        if len(batch) < 25 and total is None:
-            break
-    for sid in series_ids:
-        payload = request(key, "series_info", id=sid)
-        batch = (payload.get("data") or {}).get("matchList")
-        if not isinstance(batch, list):
-            raise RuntimeError("Unexpected CricketData series response.")
-        matches.extend(batch)
-    return matches
+def read_json(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
-def discover_active_series(key, fixtures):
-    """Find one relevant international Test series; at most two provider requests."""
-    today = datetime.now(timezone.utc).date()
-    eligible = []
+def save_json(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def scheduled_day(value):
+    try:
+        return date.fromisoformat(value)
+    except (ValueError, TypeError):
+        month = fixture_month(value)
+        return date.fromisoformat(month + "-01") if month else None
+
+
+def group_id(f):
+    return f["match_id"].rsplit("_", 1)[0]
+
+
+def due_groups(fixtures, today):
+    """Retry overdue matches for 45 days and discover upcoming series early."""
+    groups = {}
     for f in fixtures:
-        if f["status"] == "completed":
-            continue
-        try:
-            delta = (date.fromisoformat(f["start_date"]) - today).days
-        except (ValueError, TypeError):
-            continue
-        if -7 <= delta <= 1:
-            eligible.append((abs(delta), f["match_id"], f))
-    if not eligible:
-        return []
-    f = min(eligible, key=lambda row: row[:2])[2]
+        start = scheduled_day(f["start_date"])
+        if start and -45 <= (start - today).days <= 14:
+            groups.setdefault(group_id(f), []).append(f)
+    return groups
+
+
+def series_candidates(rows, fixtures, today):
+    f = fixtures[0]
     home, away = TEAM_NAMES[f["home_team"]], TEAM_NAMES[f["away_team"]]
-    search = f"{away} tour of {home}"
-    payload = request(key, "series", offset=0, search=search)
-    candidates = []
-    for s in payload.get("data") or []:
+    dates = [scheduled_day(x["start_date"]) for x in fixtures]
+    dates = [d for d in dates if d]
+    low, high = min(dates)-timedelta(days=100), max(dates)+timedelta(days=62)
+    found = {}
+    for s in rows:
         if not isinstance(s, dict) or not s.get("id"):
             continue
         name = str(s.get("name", "")).lower()
-        if not all(n.lower() in name for n in (home, away)):
+        if not all(n.lower() in name for n in (home, away)) or s.get("test") in (0, "0"):
             continue
-        try:
-            start = date.fromisoformat(str(s.get("startDate"))[:10])
-        except ValueError:
+        raw = s.get("startDate") or s.get("startdate") or s.get("start_date")
+        sd = scheduled_day(str(raw)[:10]) if raw else None
+        if sd and not low <= sd <= high:
             continue
-        if start > today + timedelta(days=7) or start < today - timedelta(days=120):
-            continue
-        if s.get("test") in (0, "0"):
-            continue
-        candidates.append(s)
-    if len(candidates) != 1:
-        print(f"Series discovery: {search}: {len(candidates)} candidates; no guessed IDs.")
-        return []
-    payload = request(key, "series_info", id=candidates[0]["id"])
-    batch = (payload.get("data") or {}).get("matchList")
+        if not sd:
+            years = set(re.findall(r"\b20\d{2}\b", name))
+            if years and not years.intersection({str(d.year) for d in dates} | {str(low.year), str(high.year)}):
+                continue
+        found[s["id"]] = s
+    return list(found.values())
+
+
+def series_matches(key, sid):
+    data = request(key, "series_info", id=sid).get("data") or {}
+    batch = data.get("matchList")
     if not isinstance(batch, list):
         raise RuntimeError("Unexpected CricketData series response.")
-    print(f"Series discovery: {search}: {len(batch)} matches")
     return batch
+
+
+def discover_group(key, fixtures, cache, mapping, today, search_variant=0):
+    gid = group_id(fixtures[0])
+    sid = cache.get(gid)
+    if not sid:
+        f = fixtures[0]
+        home, away = TEAM_NAMES[f["home_team"]], TEAM_NAMES[f["away_team"]]
+        # Try an alternate search on successive runs for provider naming variations.
+        query = f"{away} tour of {home}" if search_variant % 2 == 0 else away
+        rows = request(key, "series", offset=0, search=query).get("data") or []
+        candidates = series_candidates(rows, fixtures, today)
+        print(f"Series discovery {gid}: {len(candidates)} candidates")
+        if len(candidates) != 1:
+            return []
+        sid = candidates[0]["id"]
+    batch = series_matches(key, sid)
+    matched = [m for m in batch if isinstance(m, dict) and identify(m, fixtures, mapping)]
+    if matched:
+        cache[gid] = sid
+    elif gid in cache:
+        # A stale or wrong series ID should not prevent rediscovery.
+        cache.pop(gid, None)
+    print(f"Series {gid}: {len(batch)} matches, {len(matched)} matched scheduled Tests")
+    return batch
+
+
+def remember_match_ids(fixtures, matches, mapping):
+    """Persist unique identities even when the provider has no status flags yet."""
+    candidates = {}
+    for m in matches:
+        if not isinstance(m, dict):
+            continue
+        f = identify(m, fixtures, mapping)
+        if f:
+            candidates.setdefault(f["match_id"], set()).add(m["id"])
+    for mid, ids in candidates.items():
+        if len(ids) == 1:
+            pid = next(iter(ids))
+            if not any(k != mid and v == pid for k, v in mapping.items()):
+                mapping.setdefault(mid, pid)
+
+
+def synchronize(key, fixtures, previous, mapping, cache, series_ids=(), now=None):
+    now = now or datetime.now(timezone.utc)
+    today = now.date()
+    unfinished = [f for f in fixtures if f["status"] != "completed"
+                  and previous.get(f["match_id"], {}).get("status") != "completed"]
+    for mid, value in previous.items():
+        if value.get("provider_match_id"):
+            mapping.setdefault(mid, value["provider_match_id"])
+    groups = due_groups(unfinished, today)
+    # Include the future matches of an active series so IDs are saved in advance.
+    all_groups = {gid: [f for f in unfinished if group_id(f) == gid] for gid in groups}
+    batches = []
+    failures = []
+
+    def attempt(label, fn):
+        try:
+            batch = fn()
+            if batch:
+                batches.extend(batch)
+        except RuntimeError as exc:
+            failures.append(label + ": " + str(exc))
+            print(failures[-1])
+
+    if not unfinished:
+        return previous, [], [], []
+    # Two targeted calls first, not tied to actual workflow start hour.
+    if groups and not series_ids:
+        keys = sorted(groups)
+        turn = int(now.timestamp() // 3600)
+        gid = keys[turn % len(keys)]
+        attempt(gid, lambda: discover_group(key, all_groups[gid], cache, mapping, today, turn // len(keys)))
+    for sid in series_ids:
+        if REQUEST_COUNT >= REQUEST_LIMIT:
+            break
+        attempt("Configured series", lambda sid=sid: series_matches(key, sid))
+
+    # Keep validated IDs, then prioritize recently active matches.
+    remember_match_ids(unfinished, batches, mapping)
+    provisional, _ = merge_results(fixtures, batches, previous, mapping)
+    active = []
+    for f in unfinished:
+        mid = f["match_id"]
+        saved = provisional.get(mid, {})
+        pid = mapping.get(mid)
+        start = scheduled_day(saved.get("start_date", f["start_date"]))
+        if pid and start and saved.get("status") != "completed" and (-45 <= (start-today).days <= 1 or saved.get("status") == "live"):
+            active.append((saved.get("status") != "live", abs((start-today).days), mid, pid))
+    def detail(pid):
+        value = request(key, "match_info", id=pid).get("data")
+        return [value] if isinstance(value, dict) else []
+    for _, _, mid, pid in sorted(active)[:2]:
+        if REQUEST_COUNT >= REQUEST_LIMIT:
+            break
+        attempt(mid, lambda pid=pid: detail(pid))
+
+    # Use remaining budget to search a rotating page of the general match feed.
+    # The first 50 global matches are not a reliable WTC source.
+    if REQUEST_COUNT < REQUEST_LIMIT:
+        def current(offset):
+            batch = request(key, "currentMatches", offset=offset).get("data")
+            if not isinstance(batch, list):
+                raise RuntimeError("Unexpected CricketData response.")
+            return batch
+        offset = 25 * (int(now.timestamp() // 3600) % 4)
+        attempt("Current matches", lambda: current(offset))
+        if offset and REQUEST_COUNT < REQUEST_LIMIT:
+            attempt("Current matches first page", lambda: current(0))
+    remember_match_ids(unfinished, batches, mapping)
+    updates, unmatched = merge_results(fixtures, batches, previous, mapping)
+    return updates, unmatched, batches, failures
 
 
 def main():
@@ -259,7 +368,7 @@ def main():
     REQUEST_LIMIT, REQUEST_COUNT, QUOTA_REMAINING = 4, 0, None
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--discover-series", action="store_true", help="Look up one active Test series")
+    parser.add_argument("--discover-series", action="store_true", help="Compatibility flag; series discovery now runs automatically")
     args = parser.parse_args()
     try:
         from dotenv import load_dotenv
@@ -271,82 +380,38 @@ def main():
     key = os.getenv("CRICAPI_KEY") or os.getenv("CRICKET_API_KEY") or os.getenv("CRICKETDATA_API_KEY")
     if not key:
         raise SystemExit("Set CRICAPI_KEY in your environment (never commit the key).")
-    fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
-    previous = json.loads(RESULTS.read_text(encoding="utf-8"))
-    mapping = json.loads(MAPPING.read_text(encoding="utf-8"))
+    fixtures = read_json(FIXTURES, [])
+    previous = read_json(RESULTS, {})
+    mapping = read_json(MAPPING, {})
+    cache = read_json(SERIES_CACHE, {})
+    old_mapping, old_cache = dict(mapping), dict(cache)
     series_ids = [s.strip() for s in os.getenv("CRICDATA_SERIES_IDS", "").split(",") if s.strip()]
     if len(series_ids) > 2:
         raise SystemExit("Use at most two series IDs per run.")
-    # Never spend requests specifically on already completed matches.
-    unfinished = [f for f in fixtures if f["status"] != "completed"
-                  and previous.get(f["match_id"], {}).get("status") != "completed"]
-    if not unfinished:
-        print("All scheduled matches are complete.")
-        return
-    matches = []
-    updates = previous
-    unmatched = []
+    updates, unmatched, matches, failures = synchronize(key, fixtures, previous, mapping, cache, series_ids)
     today = datetime.now(timezone.utc).date()
-    # Prioritize known, recently active Tests so a final result is not missed
-    # merely because it has disappeared from currentMatches.
-    active = []
-    for f in unfinished:
-        saved = previous.get(f["match_id"], {})
-        pid = saved.get("provider_match_id") or mapping.get(f["match_id"])
-        if not pid:
-            continue
-        try:
-            delta = (date.fromisoformat(saved.get("start_date", f["start_date"])) - today).days
-        except (ValueError, TypeError):
-            continue
-        if -14 <= delta <= 1 or saved.get("status") == "live":
-            active.append((saved.get("status") != "live", abs(delta), f["match_id"], pid))
-    try:
-        for _, _, mid, pid in sorted(active)[:2]:
-            detail = request(key, "match_info", id=pid).get("data")
-            if isinstance(detail, dict):
-                matches.append(detail)
-        # During discovery hours reserve two calls for series search/detail.
-        discover = not series_ids and (args.discover_series or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or datetime.now(timezone.utc).hour in (0, 8, 16))
-        if discover and REQUEST_COUNT <= REQUEST_LIMIT-2:
-            matches.extend(discover_active_series(key, unfinished))
-        # Explicit series configuration is optional; all lookups are bounded.
-        for sid in series_ids:
-            if REQUEST_COUNT >= REQUEST_LIMIT:
-                break
-            data = request(key, "series_info", id=sid).get("data") or {}
-            batch = data.get("matchList")
-            if isinstance(batch, list):
-                matches.extend(batch)
-        offset = 0
-        for _ in range(2):
-            if REQUEST_COUNT >= REQUEST_LIMIT:
-                break
-            payload = request(key, "currentMatches", offset=offset)
-            batch = payload.get("data")
-            if not isinstance(batch, list):
-                raise RuntimeError("Unexpected CricketData response.")
-            matches.extend(batch)
-            offset += len(batch)
-            total = (payload.get("info") or {}).get("totalRows")
-            if not batch or (isinstance(total, int) and offset >= total) or (total is None and len(batch) < 25):
-                break
-    except RuntimeError as exc:
-        if not matches:
-            raise SystemExit(str(exc)) from None
-        print("Partial sync:", str(exc))
-    updates, unmatched = merge_results(fixtures, matches, previous, mapping)
-    changed = sum(previous.get(k) != v for k, v in updates.items())
-    newly_completed = sum(v.get("status") == "completed" and previous.get(k, {}).get("status") != "completed"
-                          for k, v in updates.items())
-    print(json.dumps({"provider_matches": len(matches), "changed": changed,
-                      "newly_completed": newly_completed, "requests": REQUEST_COUNT,
-                      "test_matches": sum(isinstance(m, dict) and str(m.get("matchType", "")).lower() == "test" for m in matches),
-                      "unmatched_tests": sorted(set(unmatched)), "dry_run": args.dry_run}, indent=2))
-    if changed and not args.dry_run:
-        tmp = RESULTS.with_suffix(".tmp")
-        tmp.write_text(json.dumps(updates, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        tmp.replace(RESULTS)
+    overdue = []
+    for f in fixtures:
+        start = scheduled_day(updates.get(f["match_id"], {}).get("start_date", f["start_date"]))
+        if f["status"] != "completed" and updates.get(f["match_id"], {}).get("status") != "completed" and start and (today-start).days >= 5:
+            overdue.append(f["match_id"])
+    print(json.dumps({"provider_matches": len(matches),
+                      "changed": sum(previous.get(k) != v for k,v in updates.items()),
+                      "newly_completed": sum(v.get("status") == "completed" and previous.get(k, {}).get("status") != "completed" for k,v in updates.items()),
+                      "requests": REQUEST_COUNT, "known_match_ids": len(mapping),
+                      "known_series": len(cache), "overdue_unresolved": overdue,
+                      "unmatched_tests": sorted(set(unmatched)), "errors": failures, "dry_run": args.dry_run}, indent=2))
+    if not args.dry_run:
+        if updates != previous:
+            save_json(RESULTS, updates)
+        if mapping != old_mapping:
+            save_json(MAPPING, mapping)
+        if cache != old_cache:
+            save_json(SERIES_CACHE, cache)
+    if failures and not matches:
+        raise SystemExit("No provider data retrieved; see errors above.")
+    if overdue:
+        print("::warning::Unresolved completed-window fixtures: " + ", ".join(overdue))
 
 
 if __name__ == "__main__":

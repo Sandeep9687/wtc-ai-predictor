@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    branches: ['feature/qualification-dashboard']
+    branches: [main, 'feature/qualification-dashboard']
     paths:
       - 'backend/update_results.py'
       - 'backend/live_results.py'
@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s backend/tests -p 'test_updates.py'
+      - run: python -m unittest discover -s backend/tests -p 'test_sync_recovery.py'
       - name: Sync upcoming and live Tests
         env:
           CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
@@ -33,7 +34,7 @@ jobs:
         run: python -m backend.update_results
       - name: Persist changed results
         run: |
-          git add backend/data/live_results.json
+          git add backend/data/live_results.json backend/data/provider_match_ids.json backend/data/provider_series_ids.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
