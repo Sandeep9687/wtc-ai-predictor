@@ -8,6 +8,9 @@ on:
     paths:
       - 'backend/update_results.py'
       - 'backend/live_results.py'
+      - 'backend/tests/test_sync_recovery.py'
+      - 'backend/data/fixtures_2025_2027.json'
+      - 'backend/data/fixtures_with_predictions.json'
       - '.github/workflows/sync-results.yml'
 permissions:
   contents: write

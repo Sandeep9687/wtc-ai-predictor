@@ -241,7 +241,7 @@ export default function WtcPredictorPage() {
       <header className="flex justify-between items-end mb-5 border-b border-slate-200 pb-4 shrink-0">
         <div>
           <h1 className="text-3xl font-extrabold text-[#1a237e] tracking-tight">WTC 2025–2027 Predictor</h1>
-          <p className="text-xs text-slate-500">{lastRefresh ? "Last checked: " + lastRefresh : "Loading standings…"} · Results synced hourly</p>
+          <p className="text-xs text-slate-500">{lastRefresh ? "Last checked: " + lastRefresh : "Loading standings…"} · Result sync scheduled hourly</p>
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </div>
       </header>
