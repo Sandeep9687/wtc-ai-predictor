@@ -74,6 +74,8 @@
   "WTC27_AUS_NZ_2": {
     "outcome": null,
     "provider_match_id": "180e1d99-7962-4254-87be-4388b6fe7a05",
+    "result_description": "New Zealand opt to bat",
+    "result_source": "CricketData",
     "start_date": "2026-12-17",
     "status": "upcoming",
     "venue": "Adelaide Oval, Adelaide"
@@ -95,6 +97,8 @@
   "WTC27_SA_ENG_1": {
     "outcome": null,
     "provider_match_id": "331337d2-5c24-4478-ad50-298525724c95",
+    "result_description": "Match starts at Dec 17, 08:00 GMT",
+    "result_source": "CricketData",
     "start_date": "2026-12-17",
     "status": "upcoming",
     "venue": "The Wanderers Stadium, Johannesburg"
