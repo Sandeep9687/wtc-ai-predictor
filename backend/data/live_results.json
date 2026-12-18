@@ -74,7 +74,7 @@
   "WTC27_AUS_NZ_2": {
     "outcome": null,
     "provider_match_id": "180e1d99-7962-4254-87be-4388b6fe7a05",
-    "result_description": "Day 2: 1st Session - New Zealand opt to bat",
+    "result_description": "Day 2: Stumps - Australia trail by 276 runs",
     "result_source": "CricketData",
     "start_date": "2026-12-17",
     "status": "live",
@@ -97,7 +97,7 @@
   "WTC27_SA_ENG_1": {
     "outcome": null,
     "provider_match_id": "331337d2-5c24-4478-ad50-298525724c95",
-    "result_description": "Day 1: Stumps - England opt to bat",
+    "result_description": "Day 2: 1st Session - South Africa trail by 360 runs",
     "result_source": "CricketData",
     "start_date": "2026-12-17",
     "status": "live",
