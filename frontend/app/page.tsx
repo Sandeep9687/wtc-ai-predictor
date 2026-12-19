@@ -72,6 +72,7 @@ function RecordLine({ r }: { r: MatchRecord }) {
 function formatDate(value:string){
   const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const iso=/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(value);
+  if(iso && value.length===10) return new Date(value+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   if(iso)return months[Number(iso[2])-1]+" "+iso[1];
   const words=/^([A-Za-z]+)\s+(\d{4})$/.exec(value);
   if(words){
@@ -125,6 +126,7 @@ export default function WtcPredictorPage() {
   const [error, setError] = useState("");
   const [lastRefresh, setLastRefresh] = useState("");
   const [ranges,setRanges]=useState<Ranges>({});
+  const [ladderOpen, setLadderOpen] = useState(true);
   const [showStandings, setShowStandings] = useState(false);
   const [teamFilter,setTeamFilter]=useState("ALL");
   const [statusFilter,setStatusFilter]=useState("all");
@@ -237,25 +239,30 @@ export default function WtcPredictorPage() {
   };
 
   return (
-    <div className="max-w-[1500px] mx-auto px-2 py-2 sm:px-4 lg:py-3 bg-slate-50 min-h-screen lg:h-dvh lg:min-h-[540px] lg:flex lg:flex-col lg:overflow-hidden [&_select]:text-base lg:[&_select]:text-xs">
-      <header className="shrink-0 mb-3 rounded-xl border border-slate-200 bg-white shadow-sm px-3 py-2 lg:px-4 lg:py-3">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-2 lg:grid-cols-[auto_1fr_auto]">
-          <h1 className="font-extrabold text-[#1a237e] text-base sm:text-xl lg:text-[22px] tracking-tight">WTC 2025–2027 Predictor</h1>
-          <div className="col-span-2 row-start-2 lg:col-span-1 lg:row-start-1 lg:col-start-2 flex justify-center gap-1.5 sm:gap-2">
-            <button disabled={!pending.some(f=>!userPicks[f.match_id])} onClick={autoPredict} className="flex flex-auto sm:flex-none justify-center gap-1.5 items-center rounded-lg bg-[#1a237e] text-white px-2 sm:px-4 min-h-11 lg:min-h-9 text-xs font-bold disabled:opacity-40"><Sparkles className="w-4 h-4"/> AI Auto Predict</button>
-            <button onClick={reset} aria-label="Reset all" className="flex flex-auto sm:flex-none justify-center gap-1 items-center rounded-lg border px-2 sm:px-3 min-h-11 lg:min-h-9 text-xs font-semibold"><RotateCcw className="w-4 h-4"/> Reset<span className="hidden sm:inline">All</span></button>
-            <button onClick={share} aria-label="Share scenario" className="flex flex-auto sm:flex-none justify-center gap-1 items-center rounded-lg border px-2 sm:px-3 min-h-11 lg:min-h-9 text-xs font-semibold"><Share2 className="w-4 h-4"/> Share<span className="hidden sm:inline">Scenario</span></button>
+    <div className="max-w-[1500px] mx-auto flex flex-col h-dvh overflow-hidden bg-white lg:bg-slate-50 lg:px-4 lg:py-1.5 lg:min-h-[540px] lg:flex lg:flex-col lg:overflow-hidden [&_select]:text-base lg:[&_select]:text-xs">
+      <div className="flex items-center justify-between bg-[#1775bf] text-white px-3 shrink-0 lg:hidden">
+        <strong className="text-sm">WTC 2025–2027 Predictor</strong>
+        <button className="min-h-11 text-xs font-bold px-2" onClick={() => { setShowStandings(!showStandings); document.getElementById("predictor-content")?.scrollTo(0, 0); }}>{showStandings ? "← Matches" : "Analytics →"}</button>
+      </div>
+      <div className="flex-1 min-h-0 overflow-y-auto px-2 lg:contents" id="predictor-content">
+      <header className="shrink-0 mb-1 lg:mb-2 rounded-xl border border-slate-200 bg-white shadow-sm px-3 py-2 lg:px-3 lg:py-1">
+        <div className="grid grid-cols-1 items-center gap-1 lg:gap-2 lg:grid-cols-[auto_1fr_auto]">
+          <h1 className="hidden lg:block font-extrabold text-[#1a237e] text-base sm:text-xl lg:text-xl tracking-tight">WTC 2025–2027 Predictor</h1>
+          <div className="lg:col-span-1 lg:row-start-1 lg:col-start-2 flex justify-center gap-1.5 sm:gap-2">
+            <button disabled={!pending.some(f=>!userPicks[f.match_id])} onClick={autoPredict} className="flex flex-auto sm:flex-none justify-center gap-1.5 items-center rounded-lg bg-[#1a237e] text-white px-2 sm:px-4 min-h-11 lg:min-h-8 text-xs font-bold disabled:opacity-40"><Sparkles className="w-4 h-4"/> AI Auto Predict</button>
+            <button onClick={reset} aria-label="Reset all" className="flex flex-auto sm:flex-none justify-center gap-1 items-center rounded-lg border px-2 sm:px-3 min-h-11 lg:min-h-8 text-xs font-semibold"><RotateCcw className="w-4 h-4"/> Reset<span className="hidden sm:inline">All</span></button>
+            <button onClick={share} aria-label="Share scenario" className="flex flex-auto sm:flex-none justify-center gap-1 items-center rounded-lg border px-2 sm:px-3 min-h-11 lg:min-h-8 text-xs font-semibold"><Share2 className="w-4 h-4"/> Share<span className="hidden sm:inline">Scenario</span></button>
           </div>
           <a href="https://t.me/CricDecoded" target="_blank" rel="noopener noreferrer" aria-label="Join CricDecoded on Telegram"
-            className="inline-flex items-center justify-center min-h-11 lg:min-h-9 rounded-lg bg-sky-50 px-2 sm:px-3 text-xs font-semibold text-sky-800 hover:bg-sky-100">
+            className="hidden lg:inline-flex items-center justify-center min-h-8 rounded-lg bg-sky-50 px-2 sm:px-3 text-xs font-semibold text-sky-800 hover:bg-sky-100">
             <span className="hidden sm:inline mr-1">Join CricDecoded on</span>Telegram ↗
           </a>
         </div>
-        <div className="mt-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+        <div className="mt-2 lg:mt-0 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs text-slate-600">
           <span className="tabular-nums"><b>{fixtures.length-pending.length}</b> completed · <b>{pending.length}</b> remaining · <b className="text-indigo-800">{Object.keys(userPicks).length}</b> selected</span>
-          <span className="text-[11px]">{lastRefresh ? "Last checked " + lastRefresh : "Loading standings…"} · Result sync scheduled hourly</span>
-          <details className="text-xs">
-            <summary className="cursor-pointer font-semibold text-indigo-800 py-1">How to pick</summary>
+          <span className="hidden lg:inline text-[11px]">{lastRefresh ? "Last checked " + lastRefresh : "Loading standings…"} · Result sync scheduled hourly</span>
+          <details className="text-xs hidden lg:block">
+            <summary className="cursor-pointer font-semibold text-indigo-800 py-1 lg:py-0.5">How to pick</summary>
             <p className="max-w-sm">Auto Predict fills only unselected matches with their most likely model outcome. Select an outcome again to undo it.</p>
           </details>
         </div>
@@ -264,76 +271,72 @@ export default function WtcPredictorPage() {
         {shareLink&&<input aria-label="Scenario link" readOnly value={shareLink} onFocus={e=>e.target.select()} className="border rounded p-2 text-base lg:text-xs w-full mt-1"/>}
       </header>
 
-      <nav aria-label="Predictor views" className="sticky top-0 z-20 flex rounded-xl bg-slate-200 p-1 mb-2 lg:hidden">
-        {["Matches", "Standings"].map((label, index) => (
-          <button key={label} aria-pressed={showStandings === (index === 1)} onClick={() => {
-            setShowStandings(index === 1);
-            window.scrollTo(0, 0);
-          }} className="flex-1 rounded-lg text-sm font-semibold text-slate-600 min-h-11 aria-pressed:bg-white aria-pressed:text-indigo-900 aria-pressed:shadow-sm">{label}</button>
-        ))}
-      </nav>
       <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-stretch lg:flex-1 lg:min-h-0">
         
         {/* Left Column: Match List */}
-        <div role="region" aria-label="Match schedule" tabIndex={0} className={`${showStandings ? "hidden" : "flex"} lg:flex w-full lg:flex-[6] min-w-0 flex-col gap-3 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500`}>
-          <div className="bg-white border rounded-lg p-2 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 items-center text-xs [&_label]:min-w-0 shrink-0 lg:sticky lg:top-0 lg:z-10">
-            <label>Team <select value={teamFilter} onChange={e=>setTeamFilter(e.target.value)} className="block sm:inline-block w-full sm:w-auto border rounded-lg p-2 sm:ml-1 min-h-11 lg:min-h-9 bg-white"><option value="ALL">All teams</option>{Object.entries(NAMES).map(([c,n])=><option key={c} value={c}>{n}</option>)}</select></label>
-            <label>Status <select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="block sm:inline-block w-full sm:w-auto border rounded-lg p-2 sm:ml-1 min-h-11 lg:min-h-9 bg-white"><option value="all">All matches</option><option value="remaining">Remaining</option><option value="completed">Completed</option><option value="live">Live</option></select></label>
-            <span className="col-span-2 sm:ml-auto text-slate-500">{visibleFixtures.length} matches</span>
+        <div role="region" aria-label="Match schedule" tabIndex={0} className={`${showStandings ? "hidden" : "flex"} lg:flex w-full lg:flex-[6] min-w-0 flex-col gap-0 lg:gap-3 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500`}>
+          <div className="bg-white border rounded-lg p-1 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 items-center text-xs [&_label]:min-w-0 shrink-0 lg:sticky lg:top-0 lg:z-10">
+            <label><span className="sr-only lg:not-sr-only">Team </span><select value={teamFilter} onChange={e=>setTeamFilter(e.target.value)} className="block sm:inline-block w-full sm:w-auto border rounded-lg p-2 sm:ml-1 min-h-11 lg:min-h-8 bg-white"><option value="ALL">All teams</option>{Object.entries(NAMES).map(([c,n])=><option key={c} value={c}>{n}</option>)}</select></label>
+            <label><span className="sr-only lg:not-sr-only">Status </span><select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="block sm:inline-block w-full sm:w-auto border rounded-lg p-2 sm:ml-1 min-h-11 lg:min-h-8 bg-white"><option value="all">All matches</option><option value="remaining">Remaining</option><option value="completed">Completed</option><option value="live">Live</option></select></label>
+            <span className="hidden lg:inline col-span-2 sm:ml-auto text-slate-500">{visibleFixtures.length} matches</span>
           </div>
           {!visibleFixtures.length&&fixtures.length>0&&<p className="text-sm text-slate-500">No matching fixtures.</p>}
-          {visibleFixtures.map((f) => {
+          {visibleFixtures.map((f, index) => {
             const isCompleted = f.status === "completed";
             const currentPick = userPicks[f.match_id];
+            const previous = visibleFixtures[index - 1];
+            const seriesStart = !previous || previous.series_name !== f.series_name || previous.home_team !== f.home_team || previous.away_team !== f.away_team;
 
 
             return (
-              <div key={f.match_id} className="bg-white border-b border-slate-200 py-3 shadow-sm rounded-lg shrink-0">
+              <div key={f.match_id} className="bg-white border-b border-slate-200 pt-2 pb-1 lg:py-3 lg:shadow-sm lg:rounded-lg shrink-0">
                 
-                <div className="text-center mb-2 px-1">
-                  <h3 className="flex items-center justify-center gap-1.5 font-bold text-sm sm:text-base text-slate-800 max-[420px]:[&_img]:hidden"><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
+                <div className="text-center mb-1 lg:mb-2 px-1">
+                  <h3 className={`${seriesStart ? "flex" : "hidden"} lg:flex items-center justify-center gap-1.5 font-bold text-base text-slate-800 max-lg:[&_img]:hidden`}><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
                   <p className="text-xs text-slate-500">{formatDate(f.start_date)} · {f.venue}</p>
                   {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
 
                 </div>
                 
-                <div className="flex min-h-12 mx-auto max-w-[94%] md:max-w-xl rounded overflow-hidden">
+                <div className="flex min-h-14 lg:min-h-12 gap-1.5 lg:gap-0 mx-auto lg:max-w-xl lg:rounded overflow-hidden">
                   <button 
                     disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "HOME_WIN")}
-                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-bold transition-colors ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
+                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-bold transition-colors ${isCompleted ? "" : "max-lg:first:rounded-l-[20px] max-lg:last:rounded-r-[20px]"} ${getTeamColorClass(f.home_team, "HOME", f, currentPick)}`}
                   >
-                    <span className="text-xs sm:text-sm leading-tight px-1 break-words max-w-full">{NAMES[f.home_team]}</span>
+                    <span className="text-xl lg:hidden" aria-label={NAMES[f.home_team]}>{f.home_team}</span>
+                    <span className="hidden lg:block text-sm">{NAMES[f.home_team]}</span>
 
                   </button>
 
                   <button 
                     disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "DRAW")}
-                    className={`w-14 sm:w-20 flex items-center justify-center font-semibold text-sm transition-colors ${
+                    className={`w-14 lg:w-20 flex items-center justify-center font-semibold text-sm transition-colors ${
                       (isCompleted && f.outcome === "DRAW") || (!isCompleted && currentPick === "DRAW")
-                      ? "bg-slate-500 text-white" : "bg-[#f4f4f4] text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#1775bf] lg:bg-slate-500 text-white" : "bg-[#f4f4f4] text-slate-600 hover:bg-slate-200"
                     }`}
                   >
-                    {getMiddleText(f)}
+                    {isCompleted && f.outcome === "DRAW" ? "Drawn" : getMiddleText(f)}
                   </button>
 
                   <button 
                     disabled={isCompleted}
                     onClick={() => !isCompleted && handlePick(f.match_id, "AWAY_WIN")}
-                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-bold transition-colors ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
+                    className={`flex-1 min-w-0 py-2 flex flex-col justify-center items-center font-bold transition-colors ${isCompleted ? "" : "max-lg:first:rounded-l-[20px] max-lg:last:rounded-r-[20px]"} ${getTeamColorClass(f.away_team, "AWAY", f, currentPick)}`}
                   >
-                    <span className="text-xs sm:text-sm leading-tight px-1 break-words max-w-full">{NAMES[f.away_team]}</span>
+                    <span className="text-xl lg:hidden" aria-label={NAMES[f.away_team]}>{f.away_team}</span>
+                    <span className="hidden lg:block text-sm">{NAMES[f.away_team]}</span>
 
                   </button>
                 </div>
 
-                {!isCompleted && <div className="flex justify-between items-center mt-3 max-w-[94%] md:max-w-xl mx-auto px-1">
-                  {!isCompleted && <span className="text-xs text-slate-500">{f.status === "live" ? "In progress" : "Upcoming"}</span>}
+                {!isCompleted && <div className="flex justify-center lg:justify-between items-center lg:mt-3 max-w-[94%] md:max-w-xl mx-auto px-1">
+                  {!isCompleted && <span className="hidden lg:inline text-xs text-slate-500">{f.status === "live" ? "In progress" : "Upcoming"}</span>}
 
                   {!isCompleted && (
-                    <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-xs text-emerald-600 font-bold bg-emerald-50 px-2 min-h-11 lg:min-h-8 rounded">
-                      <BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
+                    <button aria-expanded={!!expandedInsights[f.match_id]} onClick={() => setExpandedInsights(prev => ({...prev, [f.match_id]: !prev[f.match_id]}))} className="flex items-center gap-1 text-base lg:text-xs lg:text-emerald-600 lg:font-bold lg:bg-emerald-50 px-2 min-h-11 lg:min-h-8 rounded">
+                      <span className="lg:hidden">More Options {expandedInsights[f.match_id] ? "−" : "+"}</span><span className="hidden lg:inline-flex gap-1 items-center"><BrainCircuit className="w-3.5 h-3.5" /> AI Insights {expandedInsights[f.match_id] ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}</span>
                     </button>
                   )}
                 </div>}
@@ -357,50 +360,77 @@ export default function WtcPredictorPage() {
         </div>
 
         {/* Right Column: Sticky Table */}
-        <div role="region" aria-label="Standings and qualification analytics" tabIndex={0} className={`${showStandings ? "flex" : "hidden"} lg:flex w-full lg:flex-[5] min-w-0 flex-col gap-4 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500`}>
+        <div role="region" aria-label="Standings and qualification analytics" tabIndex={0} className={`${showStandings ? "flex" : "hidden"} lg:flex w-full lg:flex-[5] min-w-0 flex-col gap-4 lg:gap-2 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:scrollbar-stable focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500`}>
           <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden shrink-0">
-            <div className="p-3 border-b border-slate-200">
+            <div className="p-3 lg:px-3 lg:py-1 border-b border-slate-200 lg:flex lg:items-center lg:justify-between">
               <h2 className="font-extrabold text-base text-[#1a237e] tracking-tight">WTC standings</h2>
-              <p className="text-[11px] text-slate-500 mt-1">
-                The table will change automatically based on your predictions. Completed results are locked when CricketData synchronization succeeds.
+              <p className="text-[11px] text-slate-500 mt-1 lg:mt-0">
+                Updates with your picks · Completed results locked
               </p>
             </div>
             
             <div className="overflow-x-auto"><table className="w-full text-left text-xs sm:text-[13px] tabular-nums whitespace-nowrap max-[520px]:[&_img]:hidden">
               <thead className="bg-white">
                 <tr className="border-b-2 border-emerald-500">
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center w-8">Pos</th>
-                  <th className="py-2 px-0 w-4"></th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase">Team</th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-800 font-bold text-[10px] uppercase text-center">PCT</th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Played"><span className="sm:hidden">P</span><span className="hidden sm:inline">Played</span></th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Won"><span className="sm:hidden">W</span><span className="hidden sm:inline">Won</span></th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Draw"><span className="sm:hidden">D</span><span className="hidden sm:inline">Draw</span></th>
-                  <th className="py-2 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Lost"><span className="sm:hidden">L</span><span className="hidden sm:inline">Lost</span></th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center w-8">Pos</th>
+                  <th className="py-2 lg:py-1 px-0 w-4"></th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase">Team</th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-800 font-bold text-[10px] uppercase text-center">PCT</th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Played"><span className="sm:hidden">P</span><span className="hidden sm:inline">Played</span></th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Won"><span className="sm:hidden">W</span><span className="hidden sm:inline">Won</span></th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Draw"><span className="sm:hidden">D</span><span className="hidden sm:inline">Draw</span></th>
+                  <th className="py-2 lg:py-1 px-1 sm:px-2 text-slate-500 font-bold text-[10px] uppercase text-center" aria-label="Lost"><span className="sm:hidden">L</span><span className="hidden sm:inline">Lost</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {standings.map((team) => (
                   <tr key={team.code} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-1 sm:px-2 font-bold text-slate-800 text-center">{team.rank}</td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center">{renderRankMovement(team)}</td>
-                    <td className="py-2.5 px-1 sm:px-2 font-bold text-[#1a237e]"><span className="sm:hidden lg:inline xl:hidden" aria-label={team.name}>{team.code}</span><span className="hidden sm:inline lg:hidden xl:inline"><TeamName code={team.code} name={team.name}/></span></td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center font-extrabold text-[#1a237e] text-[13px]">{team.pct.toFixed(2)}</td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.matches}</td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.wins}</td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.draws}</td>
-                    <td className="py-2.5 px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.losses}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 font-bold text-slate-800 text-center">{team.rank}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center">{renderRankMovement(team)}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 font-bold text-[#1a237e]"><span className="sm:hidden lg:inline xl:hidden" aria-label={team.name}>{team.code}</span><span className="hidden sm:inline lg:hidden xl:inline"><TeamName code={team.code} name={team.name}/></span></td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center font-extrabold text-[#1a237e] text-[13px]">{team.pct.toFixed(2)}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.matches}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.wins}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.draws}</td>
+                    <td className="py-2.5 lg:py-[clamp(2px,calc(2vh-10px),10px)] px-1 sm:px-2 text-center font-bold text-[#1a237e]">{team.losses}</td>
                   </tr>
                 ))}
               </tbody>
             </table></div>
           </div>
           <QualificationOdds standings={standings}/>
-          <ScenarioExplorer picks={userPicks} version={version} onApply={applyPicks}/>
-          <PctRanges ranges={ranges}/>
+          <div className="grid gap-3 lg:grid-cols-2 lg:gap-2 items-start lg:[&>*]:p-2 lg:[&>*]:text-sm lg:[&>details[open]]:col-span-2 lg:[&>section:has(button[aria-expanded=true])]:col-span-2">
+            <ScenarioExplorer picks={userPicks} version={version} onApply={applyPicks}/>
+            <PctRanges ranges={ranges}/>
+          </div>
         </div>
 
       </div>
+      <div className="lg:hidden text-center text-xs py-3 text-slate-600">
+        {lastRefresh && <p>Last checked {lastRefresh} · Result sync scheduled hourly</p>}
+        <a className="inline-block py-3 text-sky-700 font-semibold" href="https://t.me/CricDecoded" target="_blank" rel="noopener noreferrer">Join CricDecoded on Telegram ↗</a>
+      </div>
+      </div>
+      {!showStandings && standings.length > 0 && (
+        <aside className="lg:hidden shrink-0 max-h-[36dvh] overflow-auto border-t border-slate-300 pb-[env(safe-area-inset-bottom)] bg-white">
+          <button className="sticky top-0 bg-white flex w-full items-center justify-between px-3 py-1.5 text-sm font-bold" aria-expanded={ladderOpen} onClick={()=>setLadderOpen(!ladderOpen)}>
+            World Test Championship Ladder <span>{ladderOpen ? "−" : "+"}</span>
+          </button>
+          {ladderOpen && <table className="mx-auto w-[90%] max-w-sm tabular-nums text-center text-xs leading-[clamp(16px,2.9dvh,23px)]">
+            <thead className="bg-slate-100 text-slate-600"><tr>
+              {["#", "Team", "P", "W", "D", "L", "Pen", "Pts", "%Pts"].map(label=><th key={label} className="font-medium">{label}</th>)}
+            </tr></thead>
+            <tbody>{standings.map(team=>(
+              <tr className="border-b border-slate-200" key={team.code}>
+                <td className={team.rank<=2 ? "bg-slate-700 text-white" : ""}>{team.rank}</td>
+                <th scope="row" title={team.name}>{team.code}</th>
+                <td>{team.matches}</td><td>{team.wins}</td><td>{team.draws}</td><td>{team.losses}</td>
+                <td>{-Math.abs(team.penalty_points)}</td><td>{team.points}</td><td className="font-semibold">{team.pct.toFixed(2)}</td>
+              </tr>
+            ))}</tbody>
+          </table>}
+        </aside>
+      )}
     </div>
   );
 }

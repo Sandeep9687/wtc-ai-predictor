@@ -29,10 +29,31 @@ type Scenario={samples:number;team_remaining:number;range:Range;best_rank_found:
 type Impact=Record<string,{if_win:number;if_draw:number;if_loss:number;swing:number}>;
 const clamp=(n:number)=>Math.min(100,Math.max(0,n));
 const panel="bg-white border border-slate-200 rounded-lg shadow-sm p-4";
-function Bar({value}:{value:number}){return <div className="h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-emerald-500 rounded-full" style={{width:clamp(value)+"%"}}/></div>;}
+function Bar({value}:{value:number}){return <div className="h-2 lg:h-1 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-emerald-500 rounded-full" style={{width:clamp(value)+"%"}}/></div>;}
 export function QualificationOdds({standings}:{standings:Odds[]}){
   if(!standings.length)return null;
-  return <section className={panel}><h2 className="flex gap-2 items-center text-lg font-extrabold text-[#1a237e]"><Trophy className="w-5 h-5 text-amber-500"/> Road to the final</h2><p className="text-[11px] text-slate-500 mb-3">Estimated top-two chances with your selections.</p><div className="space-y-2">{[...standings].sort((a,b)=>b.top2_prob-a.top2_prob).map(t=><div key={t.code}><div className="flex justify-between text-xs mb-1"><strong><TeamName code={t.code} name={t.name}/></strong><strong>{t.top2_prob.toFixed(1)}%</strong></div><Bar value={t.top2_prob}/></div>)}</div><p className="text-[10px] text-slate-500 mt-3">Model estimates, not official odds. Unselected Tests are simulated; exact ranking ties may be resolved differently.</p></section>;
+  return (
+    <section className={panel+" lg:px-3 lg:py-1.5"}>
+      <div className="lg:flex lg:items-center lg:justify-between">
+        <h2 className="flex gap-2 items-center text-lg lg:text-sm font-extrabold text-[#1a237e]">
+          <Trophy className="w-5 h-5 lg:w-4 lg:h-4 text-amber-500"/> Road to the final
+        </h2>
+        <p className="text-[11px] text-slate-500">Estimated top-two chances with your picks</p>
+      </div>
+      <div className="grid gap-2 mt-3 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-1 lg:mt-1 lg:[&_img]:w-5 lg:[&_img]:h-3">
+        {[...standings].sort((a,b)=>b.top2_prob-a.top2_prob).map(t=>(
+          <div key={t.code}>
+            <div className="flex justify-between text-xs mb-1 lg:mb-0.5 tabular-nums">
+              <strong className="inline-flex gap-1.5 items-center" title={t.name}><TeamFlag code={t.code}/><span className="lg:hidden">{t.name}</span><span className="hidden lg:inline">{t.code}</span></strong>
+              <strong>{t.top2_prob.toFixed(1)}%</strong>
+            </div>
+            <Bar value={t.top2_prob}/>
+          </div>
+        ))}
+      </div>
+      <p className="text-[10px] text-slate-500 mt-3 lg:mt-1">Model estimates only. Unselected Tests are simulated. Ranking ties may differ.</p>
+    </section>
+  );
 }
 export function PctRanges({ranges}:{ranges:Ranges}){
   if(!Object.keys(ranges).length)return null;
