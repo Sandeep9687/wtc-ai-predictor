@@ -238,12 +238,16 @@ export default function WtcPredictorPage() {
   return (
     <div className="max-w-[1300px] mx-auto px-4 py-5 lg:py-4 bg-slate-50 min-h-screen lg:min-h-0 lg:h-dvh lg:flex lg:flex-col lg:overflow-hidden">
       
-      <header className="flex justify-between items-end mb-5 border-b border-slate-200 pb-4 shrink-0">
+      <header className="flex flex-wrap gap-3 justify-between items-center mb-5 border-b border-slate-200 pb-4 shrink-0">
         <div>
           <h1 className="text-3xl font-extrabold text-[#1a237e] tracking-tight">WTC 2025–2027 Predictor</h1>
           <p className="text-xs text-slate-500">{lastRefresh ? "Last checked: " + lastRefresh : "Loading standings…"} · Result sync scheduled hourly</p>
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </div>
+        <a href="https://t.me/CricDecoded" target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 focus-visible:outline-offset-4">
+          Join CricDecoded on Telegram ↗
+        </a>
       </header>
 
       <section className="mb-4 bg-white border border-slate-200 rounded-lg p-4 shadow-sm shrink-0">
