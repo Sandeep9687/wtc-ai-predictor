@@ -95,12 +95,12 @@
     "venue": "Sydney Cricket Ground, Sydney"
   },
   "WTC27_SA_ENG_1": {
-    "outcome": null,
+    "outcome": "AWAY_WIN",
     "provider_match_id": "331337d2-5c24-4478-ad50-298525724c95",
-    "result_description": "Day 4: Rain stops play - South Africa need 249 runs",
+    "result_description": "England won by 218 runs",
     "result_source": "CricketData",
     "start_date": "2026-12-17",
-    "status": "live",
+    "status": "completed",
     "venue": "The Wanderers Stadium, Johannesburg"
   },
   "WTC27_SA_ENG_2": {
