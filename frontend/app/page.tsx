@@ -267,7 +267,13 @@ export default function WtcPredictorPage() {
           </details>
         </div>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-        {shareMessage&&<p role="status" className="text-xs mt-2">{shareMessage}</p>}
+        {shareMessage&&<div className="flex flex-wrap gap-2 items-center mt-2 text-xs">
+          <p role="status">{shareMessage}</p>
+          {shareLink&&<a target="_blank" rel="noopener noreferrer" className="font-semibold underline text-sky-800 py-1"
+            href={`https://t.me/share/url?url=${encodeURIComponent(shareLink)}&text=${encodeURIComponent("Who makes the WTC final in your scenario? Try changing one result. More WTC breakdowns at @CricDecoded.")}`}>
+            Share scenario on Telegram ↗
+          </a>}
+        </div>
         {shareLink&&<input aria-label="Scenario link" readOnly value={shareLink} onFocus={e=>e.target.select()} className="border rounded p-2 text-base lg:text-xs w-full mt-1"/>}
       </header>
 
