@@ -273,7 +273,7 @@ export default function WtcPredictorPage() {
             href={`https://t.me/share/url?url=${encodeURIComponent(shareLink)}&text=${encodeURIComponent("Who makes the WTC final in your scenario? Try changing one result. More WTC breakdowns at @CricDecoded.")}`}>
             Share scenario on Telegram ↗
           </a>}
-        </div>
+        </div>}
         {shareLink&&<input aria-label="Scenario link" readOnly value={shareLink} onFocus={e=>e.target.select()} className="border rounded p-2 text-base lg:text-xs w-full mt-1"/>}
       </header>
 
