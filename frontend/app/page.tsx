@@ -260,7 +260,7 @@ export default function WtcPredictorPage() {
         </div>
         <div className="mt-2 lg:mt-0 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs text-slate-600">
           <span className="tabular-nums"><b>{fixtures.length-pending.length}</b> completed · <b>{pending.length}</b> remaining · <b className="text-indigo-800">{Object.keys(userPicks).length}</b> selected</span>
-          <span className="hidden lg:inline text-[11px]">{lastRefresh ? "Last checked " + lastRefresh : "Loading standings…"} · Result sync scheduled hourly</span>
+          <span className="hidden lg:inline text-[11px]">{lastRefresh ? "Last checked " + lastRefresh : "Loading standings…"} · Active Tests checked every 15 min (scheduled)</span>
           <details className="text-xs hidden lg:block">
             <summary className="cursor-pointer font-semibold text-indigo-800 py-1 lg:py-0.5">How to pick</summary>
             <p className="max-w-sm">Auto Predict fills only unselected matches with their most likely model outcome. Select an outcome again to undo it.</p>
@@ -294,7 +294,7 @@ export default function WtcPredictorPage() {
                 <div className="text-center mb-1 lg:mb-2 px-1">
                   <h3 className={`${seriesStart ? "flex" : "hidden"} lg:flex items-center justify-center gap-1.5 font-bold text-base text-slate-800 max-lg:[&_img]:hidden`}><TeamName code={f.home_team}/> <span className="font-normal text-slate-500">vs</span> <TeamName code={f.away_team}/></h3>
                   <p className="text-xs text-slate-500">{formatDate(f.start_date)} · {f.venue}</p>
-                  {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · hourly snapshot</p>}
+                  {f.status === "live" && <p className="font-bold text-xs text-red-600">LIVE · 15 min sync scheduled</p>}
 
                 </div>
                 
@@ -407,7 +407,7 @@ export default function WtcPredictorPage() {
 
       </div>
       <div className="lg:hidden text-center text-xs py-3 text-slate-600">
-        {lastRefresh && <p>Last checked {lastRefresh} · Result sync scheduled hourly</p>}
+        {lastRefresh && <p>Last checked {lastRefresh} · Active Tests checked every 15 min (scheduled)</p>}
         <a className="inline-block py-3 text-sky-700 font-semibold" href="https://t.me/CricDecoded" target="_blank" rel="noopener noreferrer">Join CricDecoded on Telegram ↗</a>
       </div>
       </div>

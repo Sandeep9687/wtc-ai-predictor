@@ -387,6 +387,43 @@ def synchronize(key, fixtures, previous, mapping, cache, series_ids=(), now=None
     return updates, unmatched, batches, failures
 
 
+def active_fixtures(fixtures, previous, today):
+    active = []
+    for f in fixtures:
+        saved = previous.get(f["match_id"], {})
+        if "completed" in (f["status"], saved.get("status")):
+            continue
+        start = scheduled_day(saved.get("start_date") or f["start_date"])
+        if saved.get("status") == "live" or (start and 0 <= (today - start).days <= 4):
+            active.append(f)
+    return active
+
+
+def poll_active(key, fixtures, previous, mapping, active, turn):
+    # Use a shared page for simultaneous Tests, alternating with targeted
+    # lookups because the provider can omit a Test from the first page.
+    targets = [mapping.get(f["match_id"]) or previous.get(f["match_id"], {}).get("provider_match_id")
+               for f in active]
+    if len(targets) == 1 or turn % 2:
+        pid = targets[(turn // 2) % len(targets)]
+        if pid:
+            match = request(key, "match_info", id=pid).get("data")
+            if not isinstance(match, dict) or match.get("id") != pid:
+                raise RuntimeError("Unexpected CricketData match response.")
+            batch = [match]
+        else:
+            batch = None
+    else:
+        batch = None
+    if batch is None:
+        batch = request(key, "currentMatches", offset=0).get("data")
+        if not isinstance(batch, list):
+            raise RuntimeError("Unexpected CricketData match list.")
+    remember_match_ids(fixtures, batch, mapping)
+    updates, unmatched = merge_results(fixtures, batch, previous, mapping)
+    return updates, unmatched, batch, []
+
+
 def main():
     global REQUEST_LIMIT, REQUEST_COUNT, QUOTA_REMAINING
     REQUEST_LIMIT, REQUEST_COUNT, QUOTA_REMAINING = 4, 0, None
@@ -412,7 +449,21 @@ def main():
     series_ids = [s.strip() for s in os.getenv("CRICDATA_SERIES_IDS", "").split(",") if s.strip()]
     if len(series_ids) > 2:
         raise SystemExit("Use at most two series IDs per run.")
-    updates, unmatched, matches, failures = synchronize(key, fixtures, previous, mapping, cache, series_ids)
+    mode = os.getenv("WTC_POLL_MODE")
+    now = datetime.now(timezone.utc)
+    if mode == "active":
+        REQUEST_LIMIT = 1
+        active = active_fixtures(fixtures, previous, now.date())
+        if not active:
+            return
+        updates, unmatched, matches, failures = poll_active(
+            key, fixtures, previous, mapping, active, int(os.environ["WTC_TURN"]))
+    else:
+        if mode == "discover":
+            REQUEST_LIMIT = 2
+        elif mode is not None:
+            raise SystemExit("Invalid polling mode")
+        updates, unmatched, matches, failures = synchronize(key, fixtures, previous, mapping, cache, series_ids, now)
     today = datetime.now(timezone.utc).date()
     overdue = []
     for f in fixtures:

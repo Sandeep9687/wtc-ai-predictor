@@ -1,12 +1,14 @@
 name: Sync WTC results
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main, 'feature/qualification-dashboard']
     paths:
       - 'backend/update_results.py'
+      - 'backend/poll_budget.py'
+      - 'backend/tests/test_poll_budget.py'
       - 'backend/live_results.py'
       - 'backend/tests/test_sync_recovery.py'
       - 'backend/data/fixtures_2025_2027.json'
@@ -14,6 +16,7 @@ on:
       - '.github/workflows/sync-results.yml'
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: wtc-result-sync-${{ github.ref }}
   cancel-in-progress: false
@@ -30,8 +33,30 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s backend/tests -p 'test_updates.py'
       - run: python -m unittest discover -s backend/tests -p 'test_sync_recovery.py'
-      - name: Sync upcoming and live Tests
+      - run: python -m unittest discover -s backend/tests -p 'test_poll_budget.py'
+      - name: Check rolling request budget
+        if: github.ref == 'refs/heads/main'
+        id: budget
         env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            | jq '[.[].artifacts[] | select(.name | startswith("wtc-budget-"))]' \
+            | python -m backend.poll_budget
+      # Reserve before network access so a timeout or retry still counts.
+      - uses: actions/upload-artifact@v4
+        if: steps.budget.outputs.mode == 'active' || steps.budget.outputs.mode == 'discover'
+        with:
+          name: wtc-budget-${{ steps.budget.outputs.count }}-${{ steps.budget.outputs.turn }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/poll_budget.py
+          if-no-files-found: error
+          retention-days: 2
+      - name: Sync upcoming and live Tests
+        if: steps.budget.outputs.mode == 'active' || steps.budget.outputs.mode == 'discover'
+        env:
+          WTC_POLL_MODE: ${{ steps.budget.outputs.mode }}
+          WTC_TURN: ${{ steps.budget.outputs.turn }}
           CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
           CRICDATA_SERIES_IDS: ${{ vars.CRICDATA_SERIES_IDS }}
         run: python -m backend.update_results
