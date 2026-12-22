@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-21",
   "from_date": "2001-12-19",
   "grounds": {
     "adelaide oval": {
       "AUS": {
         "draws": 3,
-        "losses": 2,
-        "played": 21,
+        "losses": 3,
+        "played": 22,
         "ties": 0,
-        "win_pct": 76.2,
+        "win_pct": 72.7,
         "wins": 16
       },
       "ENG": {
@@ -30,10 +30,10 @@
       "NZ": {
         "draws": 0,
         "losses": 3,
-        "played": 3,
+        "played": 4,
         "ties": 0,
-        "win_pct": 0.0,
-        "wins": 0
+        "win_pct": 25.0,
+        "wins": 1
       },
       "PAK": {
         "draws": 0,
@@ -4192,10 +4192,10 @@
       "ENG": {
         "draws": 0,
         "losses": 1,
-        "played": 3,
+        "played": 4,
         "ties": 0,
-        "win_pct": 66.7,
-        "wins": 2
+        "win_pct": 75.0,
+        "wins": 3
       },
       "IND": {
         "draws": 1,
@@ -4223,10 +4223,10 @@
       },
       "SA": {
         "draws": 1,
-        "losses": 7,
-        "played": 20,
+        "losses": 8,
+        "played": 21,
         "ties": 0,
-        "win_pct": 60.0,
+        "win_pct": 57.1,
         "wins": 12
       },
       "SL": {
