@@ -83,6 +83,8 @@
   "WTC27_AUS_NZ_3": {
     "outcome": null,
     "provider_match_id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
+    "result_description": "Day 1: Stumps - New Zealand opt to bowl",
+    "result_source": "CricketData",
     "start_date": "2026-12-26",
     "status": "upcoming",
     "venue": "Melbourne Cricket Ground, Melbourne"
