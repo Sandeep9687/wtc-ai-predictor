@@ -81,12 +81,12 @@
     "venue": "Adelaide Oval, Adelaide"
   },
   "WTC27_AUS_NZ_3": {
-    "outcome": null,
+    "outcome": "DRAW",
     "provider_match_id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
-    "result_description": "Day 5: 2nd Session - Australia lead by 194 runs",
+    "result_description": "Match drawn",
     "result_source": "CricketData",
     "start_date": "2026-12-26",
-    "status": "live",
+    "status": "completed",
     "venue": "Melbourne Cricket Ground, Melbourne"
   },
   "WTC27_AUS_NZ_4": {
