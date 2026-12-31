@@ -1,0 +1,59 @@
+name: Verify Melbourne Test result
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-melbourne-result.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wtc-result-sync-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check rolling budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" | jq '[.[].artifacts[] | select(.name | startswith("wtc-budget-"))]' > "$RUNNER_TEMP/history.json"
+          python - <<'PY'
+          import os,json,time,datetime
+          items=json.load(open(os.environ['RUNNER_TEMP']+'/history.json'))
+          used=sum(int(a['name'].split('-')[2]) for a in items if time.time()-datetime.datetime.fromisoformat(a['created_at'].replace('Z','+00:00')).timestamp()<86400)
+          if used>93: raise SystemExit('Insufficient quota')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wtc-budget-3-0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/poll_budget.py
+          retention-days: 2
+      - name: Read result fields for the mapped Test
+        env:
+          CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from backend import update_results as u
+          mid='WTC27_AUS_NZ_3'
+          pid=u.read_json(u.MAPPING,{})[mid]
+          sid=u.read_json(u.SERIES_CACHE,{})['WTC27_AUS_NZ']
+          key=os.environ['CRICAPI_KEY']
+          for endpoint in ['match_info','series_info','match_scorecard']:
+              try:
+                  if endpoint=='series_info':
+                      batch=u.series_matches(key,sid)
+                  else:
+                      batch=[u.request(key,endpoint,id=pid)['data']]
+                  for m in batch:
+                      if not isinstance(m,dict) or m.get('id')!=pid: continue
+                      fields={k:m[k] for k in ['id','name','date','teams','status','statusText','matchStarted','matchEnded','matchWinner','result','venue'] if k in m}
+                      print('MATCH_RECORD',endpoint,json.dumps(fields))
+              except (RuntimeError,KeyError):
+                  print('No response for',endpoint)
+          PY
